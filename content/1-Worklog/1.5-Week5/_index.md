@@ -1,57 +1,35 @@
 ---
 title: "Week 5 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 5 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Write a book lookup function with input checks and limited read permissions.
+- Locate individual CloudWatch entries to distinguish validation problems, authorization failures and initialization time.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | **Defining the handler’s responsibilities**<br>I separated event parsing, validation and the database lookup. The validator accepts plain input, so I can exercise it without AWS permissions. A sample ID with surrounding whitespace helped me decide what to normalize before starting a lookup. | 26/10/2026 | 26/10/2026 | [First Lambda function](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html)<br>[Python handler](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html)<br>[Introduction to AWS Lambda](https://www.youtube.com/watch?v=eOBq__h4OJ4) (YouTube · Amazon Web Services) |
+| Tuesday | **Building controlled test cases**<br>I used one valid event as a control and changed one field per copy. I tried zero, a string in place of a number and a whitespace-only book ID. For each rejected case, I added an expectation that validation should stop the function before any DynamoDB call. | 27/10/2026 | 27/10/2026 | [Python handler](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html)<br>[First Lambda function](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html) |
+| Wednesday | **Scoping a read-only function**<br>The handler only looks up a book by key, so I selected `dynamodb:GetItem` for the lab table ARN. Comparing that permission with `PutItem` and `Scan` clarified what the function actually needs. I moved the table name into an environment variable so the same logic can run against another test table. | 28/10/2026 | 28/10/2026 | [Execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)<br>[IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
+| Thursday | **Locating the right invocation in CloudWatch**<br>I included the request ID in the log entries for the start and end of each branch. For closely spaced invocations I searched by ID. I reviewed duration, memory use and `Init Duration` when present, taking care not to draw performance conclusions from a single invocation. | 29/10/2026 | 29/10/2026 | [Lambda logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html)<br>[Lambda lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
+| Friday | **Isolating the cause of a failure**<br>I considered a valid event reaching a function that lacked read permission. My diagnostic order was the attached role, action, table name, Region and ARN. I kept the events with the source so I could reproduce the exercise during the API week without leaving the lab resources provisioned. | 30/10/2026 | 30/10/2026 | [Lambda logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html)<br>[Execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) |
 
 ### Week 5 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I saved a set of sample events and a request ID lookup procedure. The events let me replay the same inputs after editing the handler.
+- I separated validation errors from IAM errors. For a permission failure, I compare the action and resource ARN in the error with the function’s policy.
 
-* Successfully created and configured an AWS Free Tier account.
+**Function behaviour to verify**
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+| Scenario | Check |
+| --- | --- |
+| Blank book ID | Stop during input validation before calling the database. |
+| Book missing | The read is valid but no item exists. Return a specific application response. |
+| Missing GetItem permission | Find the invocation log and review the role. Keep ARNs and stack traces out of user responses. |

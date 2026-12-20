@@ -1,57 +1,53 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-14
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 12 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Complete URL issuance, private upload, confirmation and viewing.
+- Check retries and interrupted operations across S3 and DynamoDB, then prepare the backend handover.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | **Preparing the image function**<br>I checked the Python runtime, x86_64 architecture and Linux build of Pillow. I configured the table and bucket separately and checked read and update access to Reports and object permissions under the report prefix. The creation route remains attached to BE03 while the three image routes use BE04.<br>*Deliverable* — Lambda package | 14/12/2026 | 14/12/2026 | BE04 · Presigned URL<br>[First Lambda function](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html) |
+| Tuesday | **Checking ownership before issuing a URL**<br>I used the API-issued `reportId`, compared the owner with the caller’s `sub` and checked that the report was open. Once eligible, the backend generates the image ID, key and PUT URL. I used B for a denial case on A’s report, keeping the file metadata unchanged so identity is the only variable.<br>*Deliverable* — Upload contract | 15/12/2026 | 15/12/2026 | BE04 · Presigned URL<br>[Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
+| Wednesday | **Validating the actual file**<br>I sent the binary body with the signed headers and checked the stored object’s actual length. During confirmation the handler checks the format, dimensions and whether Pillow can decode the image. I included a text file labelled as JPEG to test the case where S3 accepts the bytes but the application refuses to attach them.<br>*Deliverable* — File validation | 16/12/2026 | 16/12/2026 | BE04 · Presigned URL<br>[Prevent overwrites](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) |
+| Thursday | **Handling repeated and concurrent confirmations**<br>I tracked `imageKeys` and `version` around confirmation. The conditional update checks ownership, status, version, remaining capacity and whether the key is already present. I distinguished two confirmations of the same image from two different images competing for the last slot. In the latter case the second writer must recheck the latest state.<br>*Deliverable* — UpdateItem conditions | 17/12/2026 | 17/12/2026 | BE04 · Presigned URL<br>[Conditional writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| Friday | **Reconciling the workflow and preparing handover**<br>I followed one report ID from the creation response to the S3 object and the entry in the image list. For each error case I recorded which layer should reject it and what state must remain unchanged. I prepared sample requests, environment variable names and log lookup notes, excluding tokens and signed links from the handover material.<br>*Deliverable* — Backend handover | 18/12/2026 | 18/12/2026 | BE04 · Presigned URL<br>[Lambda logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html) |
 
 ### Week 12 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I compiled three image routes, nine test cases and a report-level reconciliation checklist. The handover relates the API response, S3 object, key list and record version. Cases without logs or screenshots should be flagged for another run.
+- A successful PUT establishes that S3 received the object. Linking it to a report also requires confirmation, access checks and an updated record. Distinguishing those states makes it easier to choose which operation to retry without creating another report.
+- Across the four project weeks I focused on storage and queries, two Lambda functions, S3 access and API contracts. I used the report UUID to reconcile state across services. For claims and handovers, the scope here covers table design, sample records and queries. Verifying the corresponding business APIs requires separate execution evidence.
 
-* Successfully created and configured an AWS Free Tier account.
+**From report ID to confirmed image**
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+| Request | Check |
+| --- | --- |
+| `POST /reports/{reportId}/uploads` | Owner’s bearer token. Receive imageId, objectKey, uploadUrl and requiredHeaders. |
+| `PUT uploadUrl` | Send binary data directly to S3 with the signed Content-Type and `If-None-Match: *`. Omit the bearer token. |
+| `POST /reports/{reportId}/images/confirm` | Submit imageId as the poster. The first attachment moves version from 1 to 2 if no other update intervened. |
+| `GET /reports/{reportId}/images/{imageId}/url` | A signed-in member requests a downloadUrl for a linked image. The S3 download uses that temporary link. |
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+The sample implementation allows up to 5 images per report. Each still JPEG, PNG or WebP is limited to 5 MiB and 12 million pixels. The requested URL lifetime is 300 seconds. These are application settings.
 
-* Used AWS CLI to perform basic operations such as:
+**Nine image workflow tests**
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+| Item | Expected outcome |
+| --- | --- |
+| T1 · A uploads a valid image | Each step returns 200, the image is readable and the report contains one copy of the key. |
+| T2 · B requests an upload URL for A’s report | 403, no URL issued. |
+| T3 · Missing API token | 401 on an authenticated route. |
+| T4 · Repeat PUT to an existing key | With a valid URL and `If-None-Match: *`, S3 normally returns 412. |
+| T5 · Confirm before PUT | 409, image list unchanged. |
+| T6 · Text file labelled JPEG | Confirmation returns 415. Requesting a view URL for the unlinked image returns 404. |
+| T7 · Repeat confirmation on an open report | 200, no duplicate key and no further version increment. |
+| T8 · Expired PUT URL | S3 rejects a new upload. Request a fresh URL before retrying. |
+| T9 · Closed report or five images already attached | 409 when requesting another upload URL. |

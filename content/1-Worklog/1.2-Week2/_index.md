@@ -1,57 +1,35 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-05
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 2 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Draw the path from my workstation to EC2.
+- Explain the roles of subnets, route tables, IP addresses and security groups by isolating possible causes of SSH failure.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | **Allocating address ranges to subnets**<br>I drew a sample VPC using `10.0.0.0/16`, then placed `10.0.1.0/24` and `10.0.2.0/24` in different Availability Zones. I chose a host address for each range and checked which subnet would contain it. This exercise let me identify overlapping address ranges on paper before provisioning anything. | 05/10/2026 | 05/10/2026 | [VPC concepts](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)<br>[AWS VPC Beginner to Pro](https://www.youtube.com/watch?v=g2JOHLHh4rI) (YouTube · freeCodeCamp.org) |
+| Tuesday | **Following a packet**<br>I chose one destination inside the VPC and one on the internet. For each, I checked the route table associated with the subnet and selected the most specific matching route. I also considered an instance with a route to an internet gateway but no public IPv4 address. This showed why a route alone cannot establish direct inbound IPv4 connectivity. | 06/10/2026 | 06/10/2026 | [Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html)<br>[VPC concepts](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
+| Wednesday | **Choosing the SSH source**<br>I compared the Windows machine’s private address with its public egress IP. For inbound SSH I used TCP port 22 and the corresponding IPv4 `/32` source. I wrote down what to recheck after switching networks so a failed connection would not lead me to expose the port to every address. | 07/10/2026 | 07/10/2026 | [Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html) |
+| Thursday | **Connecting to the intended host**<br>I recorded the AMI, default username and key pair for the Linux instance. Once it was ready, I compared the public IP in the SSH command with the instance details. Inside the session, `hostname` and `whoami` provide a quick check of the remote host and account. | 08/10/2026 | 08/10/2026 | [EC2 tutorial](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html)<br>[Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html) |
+| Friday | **Classifying failures and closing the lab**<br>I started a new connection after changing just the source rule, holding other settings constant. I distinguished a host that never responded from one that answered but rejected the key. At cleanup I checked the instance state, retained EBS volumes and any separately allocated Elastic IP address. | 09/10/2026 | 09/10/2026 | [EC2 tutorial](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html)<br>[Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) |
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I mapped the network path and made a checklist covering the destination address, route, security group, username and SSH key.
+- For an SSH timeout, I check network reachability first. If the host returns `Permission denied (publickey)`, I check the username and key pair.
 
-* Successfully created and configured an AWS Free Tier account.
+**Diagnosing connection symptoms**
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+| Scenario | Check |
+| --- | --- |
+| Connection timeout | Check instance state, target IP, routing, source allowed on port 22 and the current network. |
+| Host rejects the key | Check the AMI username, key pair and local key file permissions. |
+| Failure after switching networks | Compare the new public IP with the source rule before adjusting the configuration. |

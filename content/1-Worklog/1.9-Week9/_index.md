@@ -1,57 +1,46 @@
 ---
 title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 9 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Set up three application tables and four indexes for LostLink.
+- Check the design with an open report, a reserved report, an accepted claim and a pending handover.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | **Selecting keys for each record type**<br>I kept `reportId` as the single key for a report so the API can retrieve it after creation. On Claims I distinguished the attribute names `PK` and `SK` from stored values. For example, claim C001 uses `CLAIM#C001` and `META`. For Matches I documented where to obtain the `matchId` from an accepted claim.<br>*Deliverable* — Three table keys | 23/11/2026 | 23/11/2026 | BE01 · DynamoDB<br>[DynamoDB tutorial](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedDynamoDB.html) |
+| Tuesday | **Separating the public feed from a poster’s history**<br>I combined report type and status into `feedPK`. Two found-item reports belong to different groups once one has a selected recipient. The sort value combines a UTC timestamp with the report ID. A stable `ownerId` allows the poster to find both open and reserved reports in the same history.<br>*Deliverable* — ByFeed and ByOwner | 24/11/2026 | 24/11/2026 | BE01 · DynamoDB<br>[Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Wednesday | **Limiting what the claim indexes contain**<br>I used `ByReport` for incoming claims and `ByClaimant` for claims a user submitted. With `KEYS_ONLY`, the query returns identifiers for a follow-up read. I specified an authorization check before any verification details are returned. Projection alone cannot enforce privacy.<br>*Deliverable* — ByReport and ByClaimant | 25/11/2026 | 25/11/2026 | BE01 · DynamoDB<br>[Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Thursday | **Building fixtures that expose status errors**<br>I used two reports by the same poster to separate owner-key errors from feed-key errors. R001 is an open wallet report. R002 is a set of keys reserved for a recipient. B’s claim C001 points to R002, and M001 records the pending handover. If both reports appear in the open feed, I inspect the stored `feedPK` on each item.<br>*Deliverable* — Four test items | 26/11/2026 | 26/11/2026 | BE01 · DynamoDB<br>[Data modelling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html) |
+| Friday | **Checking lookup paths and index propagation**<br>I wrote a procedure for empty query results. First I inspect the base item, including the spelling and types of both GSI keys. Then I check the selected index and retry after a short interval. For the handover I read C001 from Claims to retrieve the actual `matchId` instead of inferring it from the fixture sequence.<br>*Deliverable* — Five reference reads | 27/11/2026 | 27/11/2026 | BE01 · DynamoDB<br>[Read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
 
 ### Week 9 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I produced a screen-to-key map and five reference lookups. Both Reports indexes use ALL. Both Claims indexes use KEYS_ONLY. Handovers are read by known ID, so Matches needs no additional index for this scope.
+- A report status change must update the derived `feedPK` along with `status`. Updating only the status can leave the item in its old feed group. I added this check to the acceptance criteria for future updates.
 
-* Successfully created and configured an AWS Free Tier account.
+**Index definitions**
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+| Table | GSI | Partition key | Sort key | Projection |
+| --- | --- | --- | --- | --- |
+| Reports | ByFeed | `feedPK` | `feedSK` | ALL |
+| Reports | ByOwner | `ownerId` | `ownerSK` | ALL |
+| Claims | ByReport | `reportId` | `reportSK` | KEYS_ONLY |
+| Claims | ByClaimant | `claimantId` | `claimantSK` | KEYS_ONLY |
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+**Five lookups on the sample dataset**
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+| Item | Expected outcome |
+| --- | --- |
+| Q1 · ByFeed | `feedPK=FOUND#OPEN` returns R001. R002 belongs to `FOUND#RESERVED`. |
+| Q2 · ByOwner | `ownerId=demo-A` returns both R001 and R002. |
+| Q3 · ByReport | `reportId=R002` returns the keys `CLAIM#C001` and `META`. |
+| Q4 · ByClaimant | `claimantId=demo-B` should lead to the same C001 claim. |
+| Q5 · Matches | `matchId=M001` corresponds to `AWAITING_HANDOVER`. |

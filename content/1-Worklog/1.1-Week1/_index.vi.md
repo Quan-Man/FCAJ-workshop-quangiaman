@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 1"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 1:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Làm quen với AWS Console và CLI trên cùng một tài khoản thực hành.
+- Trước khi tạo tài nguyên, tôi muốn xác định được danh tính đang sử dụng, khu vực triển khai và nơi theo dõi chi phí.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| Thứ Năm | **Thiết lập tài khoản thực hành**<br>Tôi dùng bài toán đặt một máy chủ tại Singapore để phân biệt phạm vi của từng tài nguyên. Tôi chọn Region trên Console, mở danh sách Availability Zone rồi ghi lại vị trí của subnet và máy ảo trên sơ đồ. Sau đó, tôi rà soát MFA, cách đăng nhập cho công việc hằng ngày và nơi theo dõi chi phí. Với mỗi dịch vụ, tôi ghi rõ thao tác nào có thể tạo tài nguyên tính phí. | 01/10/2026 | 01/10/2026 | [Hạ tầng AWS](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html)<br>[Bảo mật IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)<br>[Learn AWS IAM in less than 10 minutes](https://www.youtube.com/watch?v=9Pk2J_5qnlk) (YouTube · AWS Developers) |
+| Thứ Sáu | **Kiểm tra trước khi chạy lệnh**<br>Trên Windows, tôi mở PowerShell mới sau khi cài CLI và kiểm tra lệnh mà hệ thống nhận diện. Tôi so sánh ARN của phiên làm việc với vai trò dự kiến, sau đó xem nguồn cung cấp Region cho CLI. Để chuẩn bị cho những tuần sau, tôi đặt ngưỡng cảnh báo ngân sách và ghi lại nơi kiểm tra các tài nguyên còn hoạt động trước khi đăng xuất. | 02/10/2026 | 02/10/2026 | [Cài AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)<br>[Danh tính CLI](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html)<br>[Tạo ngân sách](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html) |
 
 ### Kết quả đạt được tuần 1:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Tôi ghi lại ba bước trước khi làm lab gồm kiểm tra danh tính, Region và ngân sách. Lệnh STS cho biết tài khoản và danh tính đang dùng. Tôi kiểm tra Region riêng bằng `aws configure list`.
+- Cảnh báo ngân sách giúp tôi phát hiện chi phí phát sinh. Cuối buổi, tôi vẫn cần chủ động kiểm tra và dọn tài nguyên.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+**Ba câu hỏi trước khi tạo tài nguyên**
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+| Tình huống | Cách kiểm tra |
+| --- | --- |
+| Danh tính nào đang chạy lệnh? | `aws sts get-caller-identity` trả về Account và ARN để đối chiếu với phiên mong muốn. |
+| Tài nguyên sẽ nằm ở đâu? | `aws configure list` cho biết Region và nguồn cấu hình hiện hành. Kiểm tra thêm tham số riêng của lệnh. |
+| Khi nào cần kiểm tra chi phí? | Xem ngân sách trước lab, kiểm tra tài nguyên sau lab và xem lại số liệu khi hệ thống cập nhật. |

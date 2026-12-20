@@ -1,57 +1,53 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-07
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Implement `POST /reports` for LOST and FOUND reports.
+- Check the source of identity, payload validity and consistency between the response, Reports and its two GSIs.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | **Setting up the report creation function**<br>I configured the target table through `REPORTS_TABLE`. I checked logging access and restricted `dynamodb:PutItem` to Reports. The report function has a separate role from image processing because this step only receives report data. That separation helps identify missing permissions if one function works and the other fails.<br>*Deliverable* — Lambda and IAM role | 07/12/2026 | 07/12/2026 | BE03 · POST /reports<br>[Execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) |
+| Tuesday | **Normalizing submission data**<br>I defined six accepted fields, trimmed whitespace and checked the lengths of the title, description and location. The occurrence time must include a time zone and cannot be in the future. I convert it to UTC while preserving a separate creation time so a late report is ordered by submission time.<br>*Deliverable* — Validation rules | 08/12/2026 | 08/12/2026 | BE03 · POST /reports<br>[Python handler](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html) |
+| Wednesday | **Binding the write to the caller**<br>I use the `sub` from JWT claims validated by the gateway. A body containing `ownerId` violates the six-field contract and should be rejected. I prepare the feed and owner keys and use `attribute_not_exists(reportId)`. The condition protects an existing ID, while two separate submissions can still generate different UUIDs.<br>*Deliverable* — Record structure | 09/12/2026 | 09/12/2026 | BE03 · POST /reports<br>[Conditional writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| Thursday | **Separating test events from real HTTP calls**<br>I used a simulated Lambda event to check handler branches, then switched to Postman with account A’s access token to exercise the authorizer, integration and HTTP response. The two checks serve different purposes. A successful simulated event cannot establish that the gateway accepts a real token.<br>*Deliverable* — Postman collection | 10/12/2026 | 10/12/2026 | BE03 · POST /reports<br>[JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) |
+| Friday | **Verifying the persisted report**<br>I captured each returned UUID and checked the stored `ownerId`, `status`, `version` and `imageKeys`. I then looked for that ID in the correct feed and the owner’s index. I selected an OPEN report created by A for the image workflow to avoid relying on a manual fixture with missing attributes.<br>*Deliverable* — UUID checks | 11/12/2026 | 11/12/2026 | BE03 · POST /reports<br>[Query](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html) |
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I compiled the API contract, two input examples and six test cases. New records need `version=1` and `imageKeys=[]` so image confirmation can update a list of known type.
+- A 201 response provides the starting point for verification. I use the UUID to inspect the base record first and then check the indexes. This separates incorrect key construction from index propagation delay.
 
-* Successfully created and configured an AWS Free Tier account.
+**Example payload for `POST /reports`**
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+```json
+{
+  "type": "FOUND",
+  "title": "Wallet found in the library",
+  "description": "I found a wallet near the circulation desk.",
+  "category": "WALLET",
+  "location": "Library, Building A",
+  "occurredAt": "2026-12-08T09:00:00+07:00"
+}
+```
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+For the second case I set `type` to `LOST`, use “Wallet lost at the library” as the title and rewrite the description from the owner’s perspective. For both types the backend generates `reportId`, derives `ownerId` from the token and uses `createdAt#reportId` for `feedSK` and `ownerSK`.
 
-* Used AWS CLI to perform basic operations such as:
+**Six report creation tests**
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+| Item | Expected outcome |
+| --- | --- |
+| T1 · FOUND | 201, new UUID, `status=OPEN` and `feedPK=FOUND#OPEN`. |
+| T2 · LOST | 201, different UUID and `feedPK=LOST#OPEN`. |
+| T3 · Missing token | 401, no record created. |
+| T4 · Missing title or future timestamp | 400 before PutItem is invoked. |
+| T5 · Caller supplies ownerId | 400 because this field is outside the input contract. |
+| T6 · Reconcile UUIDs | Both reports belong to the caller and appear in their feed groups once the indexes catch up. |

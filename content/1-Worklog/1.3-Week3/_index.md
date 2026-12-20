@@ -1,57 +1,35 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-12
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 3 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Trace an image from upload to deletion.
+- Explain why an object available in the console might be denied when opened directly in a browser.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | **Designing traceable object keys**<br>I uploaded two files named `cover.jpg` under `books/A/` and `books/B/`. I recorded the full bucket name and object key for each. Storing the filename alone in a form would leave the application unable to tell which book the cover belonged to. | 12/10/2026 | 12/10/2026 | [S3 tutorial](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html)<br>[Getting started with Amazon S3 – Demo](https://www.youtube.com/watch?v=FZCZbPEMlXk) (YouTube · Amazon Web Services) |
+| Tuesday | **Separating access from encryption**<br>I tested one object in two access contexts. In the console I checked which signed-in identity could read it. In a private window I opened an unsigned link. I recorded encryption and Block Public Access separately because storage protection and permission to read answer different questions. | 13/10/2026 | 13/10/2026 | [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)<br>[S3 tutorial](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html) |
+| Wednesday | **Checking link expiry**<br>I recorded when the link was issued and when it should expire. For each test I started a fresh download so a cached copy would not be mistaken for a new S3 response. The evidence only needed the HTTP method, response code and test time. I kept the signed query string out of screenshots. | 14/10/2026 | 14/10/2026 | [Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
+| Thursday | **Reading a preflight request**<br>I changed the port and hostname separately to see how each affects the origin. For a PUT request, I compared `Origin`, `Access-Control-Request-Method` and `Access-Control-Request-Headers` with the bucket configuration. A failure at OPTIONS deserves attention before investigating the file contents. | 15/10/2026 | 15/10/2026 | [S3 CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html)<br>[Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
+| Friday | **Tracing versions after deletion**<br>I checked versioning before deletion. In a versioned bucket, a normal delete can create a delete marker while earlier data remains. I documented how to inspect versions, kept cleanup within the lab bucket and marked any examples that needed to be preserved. | 16/10/2026 | 16/10/2026 | [Object versions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)<br>[S3 tutorial](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html) |
 
 ### Week 3 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I compared console access, a direct URL and a presigned URL, recording the access conditions and test time for each.
+- Two objects can share a filename if their keys differ. When sharing a private image, I need to control who receives the link and how long it remains valid.
 
-* Successfully created and configured an AWS Free Tier account.
+**Comparing read access to a private bucket**
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+| Scenario | Check |
+| --- | --- |
+| Authorized console session | The object is readable when permission is granted and no applicable restriction blocks it. |
+| Anonymous unsigned URL | Access to the private object should be denied. |
+| Presigned URL | Download is possible while the signature, expiry and signer permissions remain valid. Retest with a fresh request after expiry. |

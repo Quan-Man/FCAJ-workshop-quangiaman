@@ -1,59 +1,46 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 9:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Dựng ba bảng nghiệp vụ và bốn chỉ mục cho LostLink.
+- Tôi kiểm tra thiết kế bằng bộ dữ liệu kết hợp bài đang mở, bài đã chọn người nhận, yêu cầu được duyệt và lần bàn giao đang chờ.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | **Chọn khóa cho từng loại dữ liệu**<br>Tôi giữ `reportId` làm khóa duy nhất của một bài để API có thể đọc trực tiếp sau khi tạo. Với Claims, tôi tách tên thuộc tính `PK`, `SK` khỏi giá trị thực của bản ghi. Ví dụ yêu cầu C001 có cặp khóa `CLAIM#C001` và `META`. Với Matches, tôi truy theo `matchId` và ghi lại nơi lấy mã này trên yêu cầu đã được chấp nhận.<br>*Đầu ra* — Khóa của ba bảng | 23/11/2026 | 23/11/2026 | BE01 · DynamoDB<br>[Thực hành DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedDynamoDB.html) |
+| Thứ Ba | **Tách bảng tin và bài của tôi**<br>Tôi ghép loại bài với trạng thái để hình thành `feedPK`. Hai tin nhặt được đồ có thể thuộc hai nhóm khác nhau nếu một tin đã chọn người nhận. Tôi dùng thời điểm tạo theo UTC kèm mã bài làm phần sắp xếp, đồng thời giữ `ownerId` ổn định để chủ bài vẫn thấy cả tin đang mở và tin đã giữ chỗ.<br>*Đầu ra* — ByFeed và ByOwner | 24/11/2026 | 24/11/2026 | BE01 · DynamoDB<br>[Chỉ mục GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Thứ Tư | **Giới hạn dữ liệu trên chỉ mục yêu cầu**<br>Tôi dùng `ByReport` để chủ bài tra cứu các yêu cầu đã nhận và `ByClaimant` để người dùng tra yêu cầu mình đã gửi. Với `KEYS_ONLY`, truy vấn trả về khóa để đọc tiếp từ bảng gốc. Tôi mô tả rõ bước kiểm tra quyền trước khi trả thông tin xác minh. Chỉ thay đổi projection chưa đủ để bảo vệ nội dung riêng tư.<br>*Đầu ra* — ByReport và ByClaimant | 25/11/2026 | 25/11/2026 | BE01 · DynamoDB<br>[Chỉ mục GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Thứ Năm | **Tạo bộ dữ liệu có thể phát hiện nhầm trạng thái**<br>Tôi dùng hai bài cùng người đăng để tách lỗi ở khóa người dùng khỏi lỗi ở khóa bảng tin. R001 là ví còn mở. R002 là chìa khóa đã dành cho người nhận. C001 của B liên kết với R002, còn M001 ghi lại việc bàn giao đang chờ. Nếu cả hai bài xuất hiện trong nhóm đang mở, tôi kiểm tra giá trị `feedPK` đã lưu trên từng item.<br>*Đầu ra* — Bộ mẫu bốn item | 26/11/2026 | 26/11/2026 | BE01 · DynamoDB<br>[Mô hình dữ liệu](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html) |
+| Thứ Sáu | **Đối chiếu đường đọc và độ trễ chỉ mục**<br>Tôi lập quy trình kiểm tra khi truy vấn không có dữ liệu. Đầu tiên, tôi đọc item gốc, kiểm tra kiểu dữ liệu và chính tả của cả hai khóa GSI. Kế đến, tôi kiểm tra chỉ mục đang chọn và thử lại sau một khoảng ngắn. Với lần bàn giao, tôi đọc C001 từ bảng Claims để lấy `matchId`, tránh suy ra mã từ thứ tự của bộ mẫu.<br>*Đầu ra* — Năm truy vấn đối chứng | 27/11/2026 | 27/11/2026 | BE01 · DynamoDB<br>[Tính nhất quán](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
 
 ### Kết quả đạt được tuần 9:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Tôi lập bảng khóa cho từng màn hình và năm truy vấn đối chứng. Hai chỉ mục Reports dùng projection ALL. Hai chỉ mục Claims dùng KEYS_ONLY. Bảng Matches phục vụ tra cứu theo mã đã biết nên chưa cần GSI trong phạm vi này.
+- Khi đổi trạng thái bài, backend cần cập nhật cả giá trị dẫn xuất `feedPK` cùng với `status`. Nếu chỉ đổi trạng thái, dữ liệu có thể vẫn nằm trong nhóm bảng tin cũ. Tôi thêm kiểm tra này vào tiêu chí cho thao tác cập nhật sau này.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+**Cấu trúc bốn chỉ mục**
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+| Bảng | GSI | Khóa phân vùng | Khóa sắp xếp | Projection |
+| --- | --- | --- | --- | --- |
+| Reports | ByFeed | `feedPK` | `feedSK` | ALL |
+| Reports | ByOwner | `ownerId` | `ownerSK` | ALL |
+| Claims | ByReport | `reportId` | `reportSK` | KEYS_ONLY |
+| Claims | ByClaimant | `claimantId` | `claimantSK` | KEYS_ONLY |
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+**Năm truy vấn trên bộ dữ liệu mẫu**
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+| Hạng mục | Kết quả mong đợi |
+| --- | --- |
+| Q1 · ByFeed | `feedPK=FOUND#OPEN` trả R001. R002 nằm trong `FOUND#RESERVED`. |
+| Q2 · ByOwner | `ownerId=demo-A` trả cả R001 và R002. |
+| Q3 · ByReport | `reportId=R002` trả khóa `CLAIM#C001` và `META`. |
+| Q4 · ByClaimant | `claimantId=demo-B` phải dẫn tới cùng yêu cầu C001. |
+| Q5 · Matches | `matchId=M001` tương ứng trạng thái `AWAITING_HANDOVER`. |

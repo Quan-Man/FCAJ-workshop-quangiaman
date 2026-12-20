@@ -1,58 +1,35 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Kết nối API Gateway, Lambda và DynamoDB thành dịch vụ quản lý sách mẫu.
+- Theo dõi cùng yêu cầu qua các lớp để xác định lỗi bắt đầu ở trình duyệt, route, handler hay bảng dữ liệu.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | **Phân biệt đường dẫn và dữ liệu**<br>Tôi so sánh hai yêu cầu `GET /books/B01` và `GET /book/B01`. Đường dẫn thứ hai giúp kiểm tra trường hợp API Gateway không khớp route. Tiếp đó, tôi gửi một mã sách chưa tồn tại đến đúng route để thấy hai phản hồi 404 có thể đến từ hai nơi khác nhau. | 02/11/2026 | 02/11/2026 | [Thực hành HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started.html)<br>[Use Amazon API Gateway with AWS Lambda](https://www.youtube.com/watch?v=aH6S_UKxJ-M) (YouTube · Digital Cloud Training) |
+| Thứ Ba | **Đọc sự kiện HTTP API phiên bản 2.0**<br>Tôi đánh dấu vị trí của phương thức, path, tham số và nội dung JSON trong event. Với yêu cầu có body, tôi kiểm tra dữ liệu có cần giải mã trước khi phân tích JSON hay không. Tôi thống nhất cấu trúc lỗi để phía gọi có thể hiển thị thông báo mà không nhận chi tiết ngoại lệ nội bộ. | 03/11/2026 | 03/11/2026 | [Tích hợp Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)<br>[Handler Python](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html) |
+| Thứ Tư | **Kiểm tra tác động sau mỗi lệnh ghi**<br>Tôi làm một vòng tạo, đọc, cập nhật rồi xóa với cùng một mã sách. Sau khi sửa, tôi so sánh những trường phải đổi và những trường phải giữ nguyên. Sau khi xóa, tôi đọc lại bằng khóa gốc để phân biệt thao tác xóa thành công với trường hợp chỉ mất dòng trên giao diện kiểm thử. | 04/11/2026 | 04/11/2026 | [Thực hành API CRUD](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)<br>[Ghi có điều kiện](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| Thứ Năm | **Kiểm tra cùng yêu cầu trên hai máy khách**<br>Tôi gửi cùng payload bằng Postman và trình duyệt rồi so sánh phương thức, header và URL. Nếu trình duyệt chỉ gửi OPTIONS, tôi xem origin và các header được cho phép trước. Nếu đã có yêu cầu chính, tôi chuyển sang kiểm tra phản hồi tích hợp và log của hàm. | 05/11/2026 | 05/11/2026 | [CORS cho HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html)<br>[Tích hợp Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) |
+| Thứ Sáu | **Đóng gói bộ kiểm thử có thể chạy lại**<br>Tôi tách địa chỉ API và mã sách thành biến môi trường trong Postman. Nhóm ca hợp lệ dùng mã mới để tránh phụ thuộc vào dữ liệu hôm trước. Nhóm ca lỗi kiểm tra cả mã HTTP và tình trạng bản ghi sau khi gửi. Trước khi lưu bộ yêu cầu, tôi bỏ thông tin xác thực và địa chỉ nội bộ không cần chia sẻ. | 06/11/2026 | 06/11/2026 | [Thực hành API CRUD](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)<br>[Đọc log Lambda](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html) |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+- Tôi xây dựng một bộ yêu cầu Postman và sơ đồ từ route đến handler rồi đến bảng dữ liệu. Mỗi ca kiểm thử có đầu vào và phản hồi mong đợi.
+- Khi Postman gọi được API nhưng trình duyệt báo lỗi, tôi kiểm tra preflight và header CORS trước khi sửa logic ghi dữ liệu.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+**Bộ kiểm thử API quản lý sách**
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+| Tình huống | Cách kiểm tra |
+| --- | --- |
+| `GET /books/B01` | Với B01 đã tồn tại, mong đợi 200 và đúng mã trong JSON. |
+| `GET /books/UNKNOWN` | Mong đợi 404 do hàm trả về sau khi tra cứu. |
+| `POST /books` thiếu mã | Mong đợi 400 và bảng giữ nguyên số bản ghi trong bộ thử. |
