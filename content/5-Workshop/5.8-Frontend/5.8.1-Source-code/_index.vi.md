@@ -86,8 +86,8 @@ Sau khi chuẩn bị mã nguồn và dependencies, tiếp tục cấu hình kế
 
 #### Repository LostLinkProject
 
-![Repository LostLinkProject](/fcj-workshop-quangiaman/static/images/5-workshop/5.8.1/frontend-github-repository.png)
+![Repository LostLinkProject](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.1/frontend-github-repository.png)
 
 #### Cấu trúc mã nguồn Frontend
 
-![Cấu trúc mã nguồn Frontend](/fcj-workshop-quangiaman/static/images/5-workshop/5.8.1/frontend-source-structure.png)
+![Cấu trúc mã nguồn Frontend](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.1/frontend-source-structure.png)

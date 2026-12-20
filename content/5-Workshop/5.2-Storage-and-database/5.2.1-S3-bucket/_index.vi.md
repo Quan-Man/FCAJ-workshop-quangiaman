@@ -47,12 +47,12 @@ Hai bucket được kết nối thông qua Lambda `lost-link-report-sync` để 
 
 #### 1. Cấu hình Bucket và Object Ownership
 
-![Cấu hình Bucket và Object Ownership](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.1/evidence-04.png)
+![Cấu hình Bucket và Object Ownership](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.1/evidence-04.png)
 
 #### 2. Cấu hình bảo mật và lưu trữ
 
-![Block Public Access, Versioning và Encryption](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.1/evidence-02.png)
+![Block Public Access, Versioning và Encryption](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.1/evidence-02.png)
 
 #### 3. Kết quả tạo S3 Buckets
 
-![Danh sách S3 Buckets của LostLink](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.1/evidence-03.png)
+![Danh sách S3 Buckets của LostLink](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.1/evidence-03.png)

@@ -22,4 +22,4 @@ AWS IAM hoạt động ở phạm vi toàn cục (Global), trong khi AWS Budgets
 
 Đăng nhập AWS Management Console. Trong danh sách Region, chọn **Asia Pacific (Sydney)** và xác nhận mã `ap-southeast-2`.
 
-![Lựa chọn AWS Region Sydney](/fcj-workshop-quangiaman/static/images/5-workshop/5.1.2/evidence-01.png)
+![Lựa chọn AWS Region Sydney](/fcj-workshop-quangiaman/static/images/5-Workshop/5.1.2/evidence-01.png)

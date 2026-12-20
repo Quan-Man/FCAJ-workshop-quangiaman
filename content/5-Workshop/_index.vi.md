@@ -1,33 +1,36 @@
 ---
 title: "Workshop"
-date: 2024-01-01
 weight: 5
 chapter: false
-pre: " <b> 5. </b> "
+pre: "<b>5. </b>"
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## LostLink – Mạng lưới tìm kiếm đồ thất lạc thông minh ứng dụng AI đa phương thức trên AWS
 
+### Tổng quan
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+Việc tìm kiếm đồ vật thất lạc bằng các phương pháp truyền thống thường gặp khó khăn do thông tin nằm rải rác ở nhiều nơi, khác biệt trong cách mô tả đồ vật và hạn chế trong việc kết nối người đánh mất với người nhặt được.
 
-#### Tổng quan
+Workshop hướng dẫn xây dựng LostLink – hệ thống tìm kiếm và kết nối đồ thất lạc thông minh trên AWS, ứng dụng trí tuệ nhân tạo đa phương thức (Multimodal AI) kết hợp kiến trúc Serverless. Hệ thống hướng tới hỗ trợ đăng tin LOST/FOUND, tìm kiếm bằng văn bản hoặc hình ảnh, tự động đối sánh và thông báo khi có kết quả phù hợp.
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+### Mục tiêu
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+- Chuẩn bị môi trường AWS tại Sydney và quản lý chi phí.
+- Thiết lập S3, DynamoDB, IAM và Cognito.
+- Triển khai Lambda, HTTP API và các chức năng Backend.
+- Tích hợp pipeline Multimodal AI, tìm kiếm và automatic matching.
+- Tích hợp WebSocket để gửi thông báo theo thời gian thực đến người dùng khi phát hiện kết quả đối sánh phù hợp.
+- Triển khai Frontend trên Amplify, kiểm thử, giám sát và dọn dẹp tài nguyên.
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+### Nội dung
 
-#### Nội dung
-
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+1. [Tổng quan hệ thống](5.1-workshop-overview/)
+2. [Thiết lập tài nguyên lưu trữ và cơ sở dữ liệu](5.2-storage-and-database/)
+3. [Tạo và cấu hình IAM Execution Roles](5.3-iam/)
+4. [Thiết lập xác thực với Amazon Cognito](5.4-cognito/)
+5. [Tạo và cấu hình Lambda Functions](5.5-lambda/)
+6. [Xây dựng hệ thống Multimodal AI](5.6-multimodal-ai/)
+7. [Thiết lập Amazon API Gateway](5.7-api-gateway/)
+8. [Xây dựng và triển khai Frontend](5.8-frontend/)
+9. [Giám sát và kiểm thử hệ thống](5.9-monitoring-and-testing/)
+10. [Dọn dẹp tài nguyên](5.10-cleanup/)

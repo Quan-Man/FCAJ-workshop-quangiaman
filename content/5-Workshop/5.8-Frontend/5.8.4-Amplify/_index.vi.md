@@ -96,12 +96,12 @@ Sau khi hoàn thành triển khai Frontend, tiếp tục kiểm thử và giám 
 
 #### Cấu hình Amplify Application
 
-![Cấu hình Amplify Application](/fcj-workshop-quangiaman/static/images/5-workshop/5.8.4/amplify-app-configuration.png)
+![Cấu hình Amplify Application](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.4/amplify-app-configuration.png)
 
 #### Cấu hình môi trường Production
 
-![Cấu hình Production Environment](/fcj-workshop-quangiaman/static/images/5-workshop/5.8.4/amplify-production-settings.png)
+![Cấu hình Production Environment](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.4/amplify-production-settings.png)
 
 #### Kết quả triển khai Frontend
 
-![Kết quả triển khai Frontend](/fcj-workshop-quangiaman/static/images/5-workshop/5.8.4/amplify-deployment-success.png)
+![Kết quả triển khai Frontend](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.4/amplify-deployment-success.png)

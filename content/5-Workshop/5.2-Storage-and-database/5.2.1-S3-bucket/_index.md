@@ -40,8 +40,8 @@ The `lost-link-report-sync` Lambda function synchronizes images between the back
 
 ### Deployment screenshots
 
-![Bucket and object ownership settings](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.1/evidence-04.png)
+![Bucket and object ownership settings](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.1/evidence-04.png)
 
-![Block Public Access, versioning and encryption](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.1/evidence-02.png)
+![Block Public Access, versioning and encryption](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.1/evidence-02.png)
 
-![LostLink buckets](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.1/evidence-03.png)
+![LostLink buckets](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.1/evidence-03.png)

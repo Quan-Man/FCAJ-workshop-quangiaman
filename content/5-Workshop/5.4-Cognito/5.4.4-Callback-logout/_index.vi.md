@@ -47,4 +47,4 @@ pre: "<b>5.4.4. </b>"
 
 #### Cấu hình Callback URL và Logout URL
 
-![Cấu hình Callback URL và Logout URL](/fcj-workshop-quangiaman/static/images/5-workshop/5.4.4/cognito-callback-logout-urls.png)
+![Cấu hình Callback URL và Logout URL](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.4/cognito-callback-logout-urls.png)

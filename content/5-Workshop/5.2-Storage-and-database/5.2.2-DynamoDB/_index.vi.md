@@ -60,12 +60,12 @@ Hệ thống LostLink sử dụng Amazon DynamoDB tại Region Asia Pacific (Syd
 
 #### Cấu hình DynamoDB Table
 
-![Cấu hình DynamoDB Table](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.2/dynamodb-create-table.png)
+![Cấu hình DynamoDB Table](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.2/dynamodb-create-table.png)
 
 #### Cấu hình Global Secondary Indexes
 
-![Cấu hình Global Secondary Indexes](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.2/dynamodb-global-secondary-indexes.png)
+![Cấu hình Global Secondary Indexes](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.2/dynamodb-global-secondary-indexes.png)
 
 #### Kết quả tạo DynamoDB Tables
 
-![Danh sách DynamoDB Tables của LostLink](/fcj-workshop-quangiaman/static/images/5-workshop/5.2.2/dynamodb-tables-list.png)
+![Danh sách DynamoDB Tables của LostLink](/fcj-workshop-quangiaman/static/images/5-Workshop/5.2.2/dynamodb-tables-list.png)

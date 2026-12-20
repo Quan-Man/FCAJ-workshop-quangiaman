@@ -33,4 +33,4 @@ Cognito Domain cung cấp địa chỉ truy cập giao diện đăng nhập và 
 7. Kiểm tra Domain URL và trạng thái hoạt động.
 ### Hình ảnh triển khai
 
-![Cấu hình Cognito Domain](/fcj-workshop-quangiaman/static/images/5-workshop/5.4.3/cognito-domain-configuration.png)
+![Cấu hình Cognito Domain](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.3/cognito-domain-configuration.png)

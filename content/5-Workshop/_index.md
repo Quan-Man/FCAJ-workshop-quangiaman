@@ -1,31 +1,36 @@
 ---
 title: "Workshop"
-date: 2024-01-01
 weight: 5
 chapter: false
-pre: " <b> 5. </b> "
+pre: "<b>5. </b>"
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+## LostLink – Intelligent Lost & Found Network using Multimodal AI on AWS
 
-#### Overview
+### Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+Traditional methods of finding lost items often face challenges due to information being scattered across multiple sources, differences in item descriptions, and limited connectivity between people who lose items and those who find them.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+This workshop guides participants through building LostLink – an intelligent lost and found system on AWS that combines Multimodal AI with a serverless architecture. The system is designed to support LOST/FOUND postings, text-based and image-based searches, automatic matching, and notifications when relevant matches are found.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+### Objectives
 
-#### Content
+- Prepare the AWS environment in the Sydney Region and manage costs.
+- Configure S3, DynamoDB, IAM, and Cognito.
+- Deploy Lambda, HTTP APIs, and backend functionalities.
+- Integrate the Multimodal AI pipeline, search capabilities, and automatic matching.
+- Integrate WebSocket to deliver real-time notifications to users when relevant matches are detected.
+- Deploy the frontend on Amplify, test and monitor the system, and clean up resources.
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+### Contents
+
+1. [System overview](5.1-workshop-overview/)
+2. [Set up storage and database resources](5.2-storage-and-database/)
+3. [Create and configure IAM Execution Roles](5.3-iam/)
+4. [Configure authentication with Amazon Cognito](5.4-cognito/)
+5. [Create and configure Lambda Functions](5.5-lambda/)
+6. [Build the Multimodal AI system](5.6-multimodal-ai/)
+7. [Configure Amazon API Gateway](5.7-api-gateway/)
+8. [Build and deploy the frontend](5.8-frontend/)
+9. [Monitor and test the system](5.9-monitoring-and-testing/)
+10. [Resource cleanup](5.10-cleanup/)

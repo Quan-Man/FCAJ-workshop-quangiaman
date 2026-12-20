@@ -55,4 +55,4 @@ LostLink sử dụng Amazon Cognito User Pool để quản lý đăng ký, đăn
 
 #### Cognito User Pool của LostLink
 
-![Cognito User Pool của LostLink](/fcj-workshop-quangiaman/static/images/5-workshop/5.4.1/cognito-user-pool-overview.png)
+![Cognito User Pool của LostLink](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.1/cognito-user-pool-overview.png)
