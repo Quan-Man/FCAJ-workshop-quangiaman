@@ -5,13 +5,13 @@ chapter: false
 pre: "<b>5. </b>"
 ---
 
-## LostLink – Mạng lưới tìm kiếm đồ thất lạc thông minh ứng dụng AI đa phương thức trên AWS
+## LostLink - Mạng lưới tìm kiếm đồ thất lạc thông minh ứng dụng AI đa phương thức trên AWS
 
 ### Tổng quan
 
 Việc tìm kiếm đồ vật thất lạc bằng các phương pháp truyền thống thường gặp khó khăn do thông tin nằm rải rác ở nhiều nơi, khác biệt trong cách mô tả đồ vật và hạn chế trong việc kết nối người đánh mất với người nhặt được.
 
-Workshop hướng dẫn xây dựng LostLink – hệ thống tìm kiếm và kết nối đồ thất lạc thông minh trên AWS, ứng dụng trí tuệ nhân tạo đa phương thức (Multimodal AI) kết hợp kiến trúc Serverless. Hệ thống hướng tới hỗ trợ đăng tin LOST/FOUND, tìm kiếm bằng văn bản hoặc hình ảnh, tự động đối sánh và thông báo khi có kết quả phù hợp.
+Workshop hướng dẫn xây dựng LostLink - hệ thống tìm kiếm và kết nối đồ thất lạc thông minh trên AWS, ứng dụng trí tuệ nhân tạo đa phương thức (Multimodal AI) kết hợp kiến trúc Serverless. Hệ thống hướng tới hỗ trợ đăng tin LOST/FOUND, tìm kiếm bằng văn bản hoặc hình ảnh, tự động đối sánh và thông báo khi có kết quả phù hợp.
 
 ### Mục tiêu
 

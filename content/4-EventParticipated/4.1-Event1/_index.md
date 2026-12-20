@@ -8,13 +8,13 @@ pre: " 4.1. "
 
 # Summary Report “Buildrathon Kickoff: Code the Future with CMC Global”
 
-**Event name:** Buildrathon Kickoff: Code the Future with CMC Global – Advancing Your Career in the Cloud and Generative AI Era.
+**Event name:** Buildrathon Kickoff: Code the Future with CMC Global - Advancing Your Career in the Cloud and Generative AI Era.
 
-**Attendance:** 09:00 – 12:00, 26 September 2026.
+**Attendance:** 09:00 - 12:00, 26 September 2026.
 
 **Venue:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City.
 
-**Organizer:** AWS Study Group – FCAJ, in partnership with CMC Global.
+**Organizer:** AWS Study Group - FCAJ, in partnership with CMC Global.
 
 **Role:** Attendee.
 
@@ -28,9 +28,9 @@ The kickoff introduced the Buildrathon challenge, its objectives and the judging
 
 My event notes identify the following speakers and program representatives.
 
-- **Thiện Lữ** – Program Manager, FCAJ.
-- **Trường Bùi** – Tech Lead, CMC Global.
-- **Phong Phạm** – Program Manager, FCAJ.
+- **Thiện Lữ** - Program Manager, FCAJ.
+- **Trường Bùi** - Tech Lead, CMC Global.
+- **Phong Phạm** - Program Manager, FCAJ.
 
 ### Key Highlights
 
@@ -44,7 +44,7 @@ The *Building a Career in Cloud & AI* panel covered industry needs and career pa
 
 #### The AI Agent Challenge
 
-The 10:45–11:15 hands-on session covered prompting, knowledge bases, retrieval-augmented generation (RAG) and AI agents. I used the wallet example to distinguish their roles. A knowledge base supplies the source material, retrieval finds relevant reports and the prompt guides the model in summarizing and citing them. If an agent can call a tool to check a report’s current status, the tool’s permissions also become a design decision.
+The 10:45-11:15 hands-on session covered prompting, knowledge bases, retrieval-augmented generation (RAG) and AI agents. I used the wallet example to distinguish their roles. A knowledge base supplies the source material, retrieval finds relevant reports and the prompt guides the model in summarizing and citing them. If an agent can call a tool to check a report’s current status, the tool’s permissions also become a design decision.
 
 ### Key Takeaways
 
@@ -80,13 +80,13 @@ I came away wanting to build a set of evaluation questions while preparing the d
 
 ### Some Event Photos
 
-![Buildrathon Kickoff – Evidence 1](../../images/report/image10.png)
+![Buildrathon Kickoff - Evidence 1](../../images/report/image10.png)
 
-![Buildrathon Kickoff – Evidence 2](../../images/report/image11.jpg)
+![Buildrathon Kickoff - Evidence 2](../../images/report/image11.jpg)
 
-![Buildrathon Kickoff – Evidence 3](../../images/report/26_9_2026.jpg)
+![Buildrathon Kickoff - Evidence 3](../../images/report/26_9_2026.jpg)
 
 ### References
 
-- [Luma – Kickoff agenda and AI Agent Challenge](https://luma.com/8fe9vvps)
-- [AllAI Events – Date, time and location](https://allai.events/event/buildrathon-kickoff-code-the-future-with-cmc-global)
+- [Luma - Kickoff agenda and AI Agent Challenge](https://luma.com/8fe9vvps)
+- [AllAI Events - Date, time and location](https://allai.events/event/buildrathon-kickoff-code-the-future-with-cmc-global)

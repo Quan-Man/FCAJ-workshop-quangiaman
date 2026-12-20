@@ -29,8 +29,16 @@ Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về t
 
 ### Một số câu hỏi khác
 - Điều bạn **hài lòng nhất** trong thời gian thực tập?  
+
+Điều khiến tôi hài lòng nhất là được làm việc trong một môi trường chuyên nghiệp nhưng vẫn rất cởi mở và hỗ trợ. Tôi đánh giá cao sự hướng dẫn tận tình của mentor — rõ ràng, khoa học và luôn tạo điều kiện để tôi rèn luyện khả năng tự giải quyết vấn đề. Nhờ đó, tôi tiến bộ cả về kỹ thuật lẫn tác phong nghề nghiệp.
+
 - Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
+
+Không có thêm ý kiến.
+
 - Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
+
+Có. Tôi hoàn toàn sẵn lòng giới thiệu chương trình. Kỳ thực tập kết hợp tốt giữa đào tạo kỹ thuật, trải nghiệm thực tiễn và môi trường làm việc tích cực. Mentor hỗ trợ tận tình, còn công việc mang lại cơ hội phát triển thật sự cho các bạn sinh viên.
 
 
 ### Đề xuất & mong muốn

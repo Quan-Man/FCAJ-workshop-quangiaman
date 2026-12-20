@@ -39,6 +39,6 @@ pre: "<b>5.1.4. </b>"
 | Access method | Assume Role |
 | Maximum session duration | 12 hours |
 
-![IAM role permissions](/fcj-workshop-quangiaman/static/images/5-Workshop/5.1.4/evidence-02.png)
+![IAM role permissions](../../../images/5-workshop/5.1.4/evidence-02.png)
 
 The deployment account and [Lambda execution roles](../../5.3-iam/) have separate permissions. LostLink uses the `Admin` and `User` groups in Amazon Cognito to manage application user permissions.

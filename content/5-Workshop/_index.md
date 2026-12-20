@@ -5,13 +5,13 @@ chapter: false
 pre: "<b>5. </b>"
 ---
 
-## LostLink – Intelligent Lost & Found Network using Multimodal AI on AWS
+## LostLink - Intelligent Lost & Found Network using Multimodal AI on AWS
 
 ### Overview
 
 Traditional methods of finding lost items often face challenges due to information being scattered across multiple sources, differences in item descriptions, and limited connectivity between people who lose items and those who find them.
 
-This workshop guides participants through building LostLink – an intelligent lost and found system on AWS that combines Multimodal AI with a serverless architecture. The system is designed to support LOST/FOUND postings, text-based and image-based searches, automatic matching, and notifications when relevant matches are found.
+This workshop guides participants through building LostLink - an intelligent lost and found system on AWS that combines Multimodal AI with a serverless architecture. The system is designed to support LOST/FOUND postings, text-based and image-based searches, automatic matching, and notifications when relevant matches are found.
 
 ### Objectives
 

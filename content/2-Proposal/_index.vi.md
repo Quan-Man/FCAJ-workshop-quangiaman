@@ -32,7 +32,7 @@ Người dùng có một nơi để đăng tin, theo dõi và tìm bài liên qu
 
 ### 3. Kiến trúc giải pháp
 
-![Kiến trúc hệ thống LostLink trên AWS](/fcj-workshop-quangiaman/static/images/2-Proposal/lostlink-architecture.png)
+![Kiến trúc hệ thống LostLink trên AWS](../../images/2-Proposal/lostlink-architecture.png)
 
 Các dịch vụ của hệ thống được triển khai tại **Asia Pacific (Sydney), `ap-southeast-2`**. Riêng các yêu cầu tạo embedding và suy luận bằng mô hình AI được gửi đến Amazon Bedrock tại **US East (N. Virginia), `us-east-1`**.
 

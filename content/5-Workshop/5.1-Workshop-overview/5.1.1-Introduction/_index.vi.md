@@ -5,7 +5,7 @@ chapter: false
 pre: "<b>5.1.1. </b>"
 ---
 
-LostLink – Intelligent Lost & Found Network using Multimodal AI on AWS là hệ thống hỗ trợ tìm kiếm đồ vật thất lạc và kết nối người làm mất với người nhặt được. Người làm mất đồ có thể đăng tin tìm đồ (LOST), trong khi người nhặt được đồ có thể đăng tin tìm chủ sở hữu (FOUND). Hệ thống hỗ trợ tìm kiếm bằng văn bản hoặc hình ảnh và tự động đối sánh các bài đăng LOST và FOUND để tìm ra những đồ vật có khả năng trùng khớp.
+LostLink - Intelligent Lost & Found Network using Multimodal AI on AWS là hệ thống hỗ trợ tìm kiếm đồ vật thất lạc và kết nối người làm mất với người nhặt được. Người làm mất đồ có thể đăng tin tìm đồ (LOST), trong khi người nhặt được đồ có thể đăng tin tìm chủ sở hữu (FOUND). Hệ thống hỗ trợ tìm kiếm bằng văn bản hoặc hình ảnh và tự động đối sánh các bài đăng LOST và FOUND để tìm ra những đồ vật có khả năng trùng khớp.
 
 ### Mục tiêu Workshop
 

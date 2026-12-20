@@ -32,7 +32,7 @@ Users have a centralized platform to create, track, and search for relevant post
 
 ### 3. Solution Architecture
 
-![LostLink System Architecture on AWS](/fcj-workshop-quangiaman/static/images/2-Proposal/lostlink-architecture.png)
+![LostLink System Architecture on AWS](../images/2-Proposal/lostlink-architecture.png)
 
 The system's services are deployed in **Asia Pacific (Sydney), `ap-southeast-2`**. Requests for embedding generation and AI model inference are sent to Amazon Bedrock in **US East (N. Virginia), `us-east-1`**.
 

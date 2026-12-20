@@ -1,53 +1,86 @@
 ---
 title: "Week 11 Worklog"
-date: 2026-12-07
+date: 2026-12-14
 weight: 11
 chapter: false
-pre: " <b> 1.11. </b> "
+pre: " 1.11. "
 ---
 
-### Week 11 Objectives:
+### Week 11 Objectives
 
-- Implement `POST /reports` for LOST and FOUND reports.
-- Check the source of identity, payload validity and consistency between the response, Reports and its two GSIs.
+- Complete URL issuance, private upload, confirmation and viewing.
+- Check retries and interrupted operations across S3 and DynamoDB, then prepare the backend handover.
 
-### Tasks to be carried out this week:
+### Tasks to be carried out this week
+
+**Backend work · Upload, confirmation and viewing APIs**
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Monday | **Setting up the report creation function**<br>I configured the target table through `REPORTS_TABLE`. I checked logging access and restricted `dynamodb:PutItem` to Reports. The report function has a separate role from image processing because this step only receives report data. That separation helps identify missing permissions if one function works and the other fails.<br>*Deliverable* — Lambda and IAM role | 07/12/2026 | 07/12/2026 | BE03 · POST /reports<br>[Execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) |
-| Tuesday | **Normalizing submission data**<br>I defined six accepted fields, trimmed whitespace and checked the lengths of the title, description and location. The occurrence time must include a time zone and cannot be in the future. I convert it to UTC while preserving a separate creation time so a late report is ordered by submission time.<br>*Deliverable* — Validation rules | 08/12/2026 | 08/12/2026 | BE03 · POST /reports<br>[Python handler](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html) |
-| Wednesday | **Binding the write to the caller**<br>I use the `sub` from JWT claims validated by the gateway. A body containing `ownerId` violates the six-field contract and should be rejected. I prepare the feed and owner keys and use `attribute_not_exists(reportId)`. The condition protects an existing ID, while two separate submissions can still generate different UUIDs.<br>*Deliverable* — Record structure | 09/12/2026 | 09/12/2026 | BE03 · POST /reports<br>[Conditional writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
-| Thursday | **Separating test events from real HTTP calls**<br>I used a simulated Lambda event to check handler branches, then switched to Postman with account A’s access token to exercise the authorizer, integration and HTTP response. The two checks serve different purposes. A successful simulated event cannot establish that the gateway accepts a real token.<br>*Deliverable* — Postman collection | 10/12/2026 | 10/12/2026 | BE03 · POST /reports<br>[JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) |
-| Friday | **Verifying the persisted report**<br>I captured each returned UUID and checked the stored `ownerId`, `status`, `version` and `imageKeys`. I then looked for that ID in the correct feed and the owner’s index. I selected an OPEN report created by A for the image workflow to avoid relying on a manual fixture with missing attributes.<br>*Deliverable* — UUID checks | 11/12/2026 | 11/12/2026 | BE03 · POST /reports<br>[Query](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html) |
+| Monday | Preparing the image function | 14/12/2026 | 14/12/2026 | Presigned URL · [First Lambda function](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html) |
+| Tuesday | Checking ownership before issuing a URL | 15/12/2026 | 15/12/2026 | Presigned URL · [Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
+| Wednesday | Validating the actual file | 16/12/2026 | 16/12/2026 | Presigned URL · [Prevent overwrites](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) |
+| Thursday | Handling repeated and concurrent confirmations | 17/12/2026 | 17/12/2026 | Presigned URL · [Conditional writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| Friday | Reconciling the workflow and preparing handover | 18/12/2026 | 18/12/2026 | Presigned URL · [Lambda logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html) |
 
-### Week 11 Achievements:
+#### Monday · 14/12 · Preparing the image function
 
-- I compiled the API contract, two input examples and six test cases. New records need `version=1` and `imageKeys=[]` so image confirmation can update a list of known type.
-- A 201 response provides the starting point for verification. I use the UUID to inspect the base record first and then check the indexes. This separates incorrect key construction from index propagation delay.
+I checked the Python runtime, x86_64 architecture and Linux build of Pillow. I configured the table and bucket separately and checked read and update access to Reports and object permissions under the report prefix.
 
-**Example payload for `POST /reports`**
+*Deliverable* — Lambda package
 
-```json
-{
-  "type": "FOUND",
-  "title": "Wallet found in the library",
-  "description": "I found a wallet near the circulation desk.",
-  "category": "WALLET",
-  "location": "Library, Building A",
-  "occurredAt": "2026-12-08T09:00:00+07:00"
-}
-```
+#### Tuesday · 15/12 · Checking ownership before issuing a URL
 
-For the second case I set `type` to `LOST`, use “Wallet lost at the library” as the title and rewrite the description from the owner’s perspective. For both types the backend generates `reportId`, derives `ownerId` from the token and uses `createdAt#reportId` for `feedSK` and `ownerSK`.
+I used the API-issued `reportId`, compared the owner with the caller’s `sub` and checked that the report was open. Once eligible, the backend generates the image ID, key and PUT URL. I used B for a denial case on A’s report, keeping the file metadata unchanged so identity is the only variable.
 
-**Six report creation tests**
+*Deliverable* — Upload contract
+
+#### Wednesday · 16/12 · Validating the actual file
+
+I sent the binary body with the signed headers and checked the stored object’s actual length. During confirmation the handler checks the format, dimensions and whether Pillow can decode the image. I included a text file labelled as JPEG to test the case where S3 accepts the bytes but the application refuses to attach them.
+
+*Deliverable* — File validation
+
+#### Thursday · 17/12 · Handling repeated and concurrent confirmations
+
+I tracked `imageKeys` and `version` around confirmation. The conditional update checks ownership, status, version, remaining capacity and whether the key is already present. I distinguished two confirmations of the same image from two different images competing for the last slot. In the latter case the second writer must recheck the latest state.
+
+*Deliverable* — UpdateItem conditions
+
+#### Friday · 18/12 · Reconciling the workflow and preparing handover
+
+I followed one report ID from the creation response to the S3 object and the entry in the image list. For each error case I recorded which layer should reject it and what state must remain unchanged. I prepared sample requests, environment variable names and log lookup notes, excluding tokens and signed links from the handover material.
+
+*Deliverable* — Backend handover
+
+### Week 11 Achievements
+
+- I compiled three image routes, nine test cases and a report-level reconciliation checklist. The handover relates the API response, S3 object, key list and record version. Cases without logs or screenshots should be flagged for another run.
+- A successful PUT establishes that S3 received the object. Linking it to a report also requires confirmation, access checks and an updated record. Distinguishing those states makes it easier to choose which operation to retry without creating another report.
+- Across the four project weeks I focused on storage and queries, two Lambda functions, S3 access and API contracts. I used the report UUID to reconcile state across services. For claims and handovers, the scope here covers table design, sample records and queries. Verifying the corresponding business APIs requires separate execution evidence.
+- I distinguish a failed upload from a completed upload awaiting confirmation. Comparing `reportId`, the object key and `imageKeys` helps the next developer decide whether to upload again, retry confirmation or investigate viewing permissions.
+
+**From report ID to confirmed image**
+
+| Request | Check |
+| --- | --- |
+| `POST /reports/{reportId}/uploads` | Owner’s bearer token. Receive imageId, objectKey, uploadUrl and requiredHeaders. |
+| `PUT uploadUrl` | Send binary data directly to S3 with the signed Content-Type and `If-None-Match: *`. Omit the bearer token. |
+| `POST /reports/{reportId}/images/confirm` | Submit imageId as the poster. The first attachment moves version from 1 to 2 if no other update intervened. |
+| `GET /reports/{reportId}/images/{imageId}/url` | A signed-in member requests a downloadUrl for a linked image. The S3 download uses that temporary link. |
+
+The sample implementation allows up to 5 images per report. Each still JPEG, PNG or WebP is limited to 5 MiB and 12 million pixels. The requested URL lifetime is 300 seconds. These are application settings.
+
+**Nine image workflow tests**
 
 | Item | Expected outcome |
 | --- | --- |
-| T1 · FOUND | 201, new UUID, `status=OPEN` and `feedPK=FOUND#OPEN`. |
-| T2 · LOST | 201, different UUID and `feedPK=LOST#OPEN`. |
-| T3 · Missing token | 401, no record created. |
-| T4 · Missing title or future timestamp | 400 before PutItem is invoked. |
-| T5 · Caller supplies ownerId | 400 because this field is outside the input contract. |
-| T6 · Reconcile UUIDs | Both reports belong to the caller and appear in their feed groups once the indexes catch up. |
+| T1 · A uploads a valid image | Each step returns 200, the image is readable and the report contains one copy of the key. |
+| T2 · B requests an upload URL for A’s report | 403, no URL issued. |
+| T3 · Missing API token | 401 on an authenticated route. |
+| T4 · Repeat PUT to an existing key | With a valid URL and `If-None-Match: *`, S3 normally returns 412. |
+| T5 · Confirm before PUT | 409, image list unchanged. |
+| T6 · Text file labelled JPEG | Confirmation returns 415. Requesting a view URL for the unlinked image returns 404. |
+| T7 · Repeat confirmation on an open report | 200, no duplicate key and no further version increment. |
+| T8 · Expired PUT URL | S3 rejects a new upload. Request a fresh URL before retrying. |
+| T9 · Closed report or five images already attached | 409 when requesting another upload URL. |

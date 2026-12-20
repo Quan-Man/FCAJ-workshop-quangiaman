@@ -1,37 +1,86 @@
 ---
 title: "Worklog Tuần 10"
-date: 2026-11-30
+date: 2026-12-07
 weight: 10
 chapter: false
-pre: " <b> 1.10. </b> "
+pre: " 1.10. "
 ---
 
-### Mục tiêu tuần 10:
+### Mục tiêu tuần 10
 
-- Chuẩn bị nơi lưu ảnh bài đăng, kiểm tra quyền tải lên và đọc lại, đồng thời thống nhất cách backend sinh object key.
-- Phạm vi tuần này là hạ tầng lưu trữ và quy tắc truy cập cho API ảnh.
+- Triển khai `POST /reports` cho hai loại tin LOST và FOUND.
+- Tôi cần kiểm tra nguồn gốc danh tính, tính hợp lệ của payload và sự nhất quán giữa phản hồi HTTP, bảng Reports và hai GSI.
 
-### Các công việc cần triển khai trong tuần này:
+### Các công việc cần triển khai trong tuần này
+
+**Phần việc phía máy chủ · API tạo bài đăng**
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| Thứ Hai | **Xác định phạm vi lưu ảnh**<br>Tôi kiểm tra bucket dev cùng Region với backend và sử dụng tiền tố dành cho ảnh bài đăng. Tôi ghi cấu hình chủ sở hữu object, bốn tùy chọn chặn truy cập công khai và mã hóa mặc định. Tôi dành đường dẫn này cho ảnh minh họa có thể chia sẻ trong cộng đồng. Bằng chứng dùng để xét yêu cầu nhận đồ cần một chính sách đọc riêng.<br>*Đầu ra* — Cấu hình bucket | 30/11/2026 | 30/11/2026 | BE02 · Amazon S3<br>[Chặn truy cập công khai](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
-| Thứ Ba | **Kiểm tra ảnh mẫu R001**<br>Tôi chọn ảnh đồ vật không lộ giấy tờ cá nhân, ghi kích thước theo byte và tên tệp gốc. Trong key thử nghiệm, mỗi đoạn thể hiện chủ bài, bài và ảnh. Tôi đối chiếu object sau khi tải lên với ảnh nguồn rồi ghi rõ `demo-A` chỉ là mã thử. Ở luồng thật, backend sẽ dựng key từ danh tính đã xác thực.<br>*Đầu ra* — Thông tin object | 01/12/2026 | 01/12/2026 | BE02 · Amazon S3<br>[Thực hành S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html) |
-| Thứ Tư | **So sánh ba cách đọc cùng một ảnh**<br>Tôi lập bảng thử cho Console có quyền, URL trực tiếp không ký và URL ký tạm thời. Cả ba phải cùng trỏ về một key để kết quả có thể so sánh. Khi thử ẩn danh, tôi dùng cửa sổ riêng tư và kiểm tra chuỗi URL. Tôi che tham số chữ ký trước khi đưa phản hồi vào báo cáo.<br>*Đầu ra* — Bảng quyền đọc | 02/12/2026 | 02/12/2026 | BE02 · Amazon S3<br>[URL ký sẵn](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
-| Thứ Năm | **Chuẩn bị cấu hình để trình duyệt gửi ảnh**<br>Tôi lấy origin dự kiến từ nhóm giao diện và đối chiếu cả giao thức, tên máy và cổng. Tên miền API nhận JWT, còn yêu cầu gửi ảnh đi thẳng đến S3 theo chữ ký. Tôi lập hai danh sách phương thức và header tương ứng. Nhờ tách hai đích đến, tôi có thể tra đúng cấu hình khi trình duyệt chặn một bước trong quy trình.<br>*Đầu ra* — Cấu hình CORS | 03/12/2026 | 03/12/2026 | BE02 · Amazon S3<br>[CORS trên S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html) |
-| Thứ Sáu | **Xác định cách đối soát tệp bỏ dở**<br>Tôi mô tả tình huống upload thành công nhưng người dùng mất mạng trước khi xác nhận. Object có thể tồn tại trong bucket mà chưa có mặt trong `imageKeys`. Khi dọn dữ liệu thử, tôi đối chiếu đúng bài, thời điểm tải và trạng thái xử lý trước khi xóa. Một ảnh vừa đến S3 có thể vẫn đang chờ xác nhận.<br>*Đầu ra* — Quy tắc đối soát | 04/12/2026 | 04/12/2026 | BE02 · Amazon S3<br>[Phiên bản object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) |
+| Thứ Hai | Thiết lập hàm tạo bài | 07/12/2026 | 07/12/2026 | POST /reports · [Quyền của Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) |
+| Thứ Ba | Chuẩn hóa dữ liệu từ người đăng | 08/12/2026 | 08/12/2026 | POST /reports · [Handler Python](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html) |
+| Thứ Tư | Ràng buộc danh tính và khóa ghi | 09/12/2026 | 09/12/2026 | POST /reports · [Ghi có điều kiện](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| Thứ Năm | Phân biệt test event với yêu cầu thực | 10/12/2026 | 10/12/2026 | POST /reports · [Xác thực JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) |
+| Thứ Sáu | Kiểm tra dữ liệu sau khi tạo bài | 11/12/2026 | 11/12/2026 | POST /reports · [Truy vấn Query](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html) |
 
-### Kết quả đạt được tuần 10:
+#### Thứ Hai · 07/12 · Thiết lập hàm tạo bài
 
-- Tôi tổng hợp quy tắc đặt tên, vị trí lưu key, các thông số CORS và tiêu chí xác định ảnh chưa gắn. Thông tin cung cấp cho BE04 gồm tên bucket, Region và quy tắc phân quyền theo chủ bài.
-- Tôi dùng tên miền của yêu cầu bị lỗi để lựa chọn nơi kiểm tra. Với yêu cầu gửi đến S3, tôi xem chữ ký và các header. Với yêu cầu gửi đến Gateway, tôi xem route, JWT và quyền nghiệp vụ.
+Tôi dùng biến `REPORTS_TABLE` để cấu hình bảng đích cho Lambda. Tôi kiểm tra quyền ghi log và giới hạn `dynamodb:PutItem` trong phạm vi bảng Reports. Tôi tách vai trò tạo bài khỏi vai trò xử lý ảnh vì bước này chỉ nhận nội dung bài đăng. Cách tách này giúp truy ra quyền còn thiếu nếu một hàm hoạt động và hàm kia gặp lỗi.
 
-**Cấu hình và quy tắc bàn giao cho BE04**
+*Đầu ra* — Lambda và IAM role
+
+#### Thứ Ba · 08/12 · Chuẩn hóa dữ liệu từ người đăng
+
+Tôi quy định danh sách sáu trường được nhận, bỏ khoảng trắng thừa và kiểm tra độ dài tiêu đề, mô tả, địa điểm. Thời điểm xảy ra sự việc phải có múi giờ và không nằm trong tương lai. Tôi chuyển thời gian sang UTC trước khi lưu, giữ riêng thời điểm tạo bài để tin đăng muộn vẫn được xếp theo lúc gửi.
+
+*Đầu ra* — Quy tắc kiểm tra
+
+#### Thứ Tư · 09/12 · Ràng buộc danh tính và khóa ghi
+
+Tôi lấy `sub` từ claims của JWT mà Gateway đã xác thực. Nếu body chứa `ownerId`, yêu cầu phải bị từ chối theo hợp đồng sáu trường. Tôi khởi tạo khóa bảng tin, khóa người đăng và điều kiện `attribute_not_exists(reportId)`. Điều kiện bảo vệ mã đã có, nhưng hai lần gửi độc lập vẫn có thể sinh hai UUID khác nhau.
+
+*Đầu ra* — Cấu trúc bản ghi
+
+#### Thứ Năm · 10/12 · Phân biệt test event với yêu cầu thực
+
+Tôi dùng Lambda Test để kiểm tra đường đi trong handler với claims mô phỏng. Sau đó, tôi chuyển sang Postman với access token của tài khoản A để kiểm tra authorizer, integration và mã HTTP. Hai bước cung cấp hai loại bằng chứng khác nhau. Một event mô phỏng chạy được chưa chứng minh rằng Gateway chấp nhận token thật.
+
+*Đầu ra* — Postman collection
+
+#### Thứ Sáu · 11/12 · Kiểm tra dữ liệu sau khi tạo bài
+
+Tôi ghi lại từng UUID từ phản hồi, đọc bản ghi tương ứng và đối chiếu `ownerId`, `status`, `version` cùng `imageKeys`. Sau đó tôi truy vấn chỉ mục đúng loại bài và chỉ mục người đăng. Tôi chọn một bài OPEN của A làm dữ liệu đầu vào cho tuần ảnh, tránh dùng bản ghi nhập tay không có đủ thuộc tính.
+
+*Đầu ra* — Bảng đối chiếu UUID
+
+### Kết quả đạt được tuần 10
+
+- Tôi tổng hợp hợp đồng API, hai mẫu dữ liệu và sáu ca kiểm thử. Bản ghi mới cần có `version=1` và `imageKeys=[]` để bước xác nhận ảnh có thể cập nhật danh sách mà không phải suy đoán kiểu dữ liệu.
+- Một phản hồi 201 chỉ cung cấp điểm bắt đầu để kiểm tra. Tôi dùng UUID đó đối chiếu dữ liệu gốc trước, sau đó kiểm tra các chỉ mục. Điều này giúp tách lỗi ghi sai khóa khỏi độ trễ cập nhật GSI.
+- Tôi chọn một yêu cầu tạo tin thành công làm mốc rồi thay đổi từng trường trong các lần thử tiếp theo. Chẳng hạn, khi thêm `ownerId` vào nội dung gửi lên, tôi cần kiểm tra cả mã lỗi và việc bảng Reports không xuất hiện bản ghi ngoài ý muốn.
+
+**Mẫu dữ liệu gửi đến `POST /reports`**
+
+```json
+{
+  "type": "FOUND",
+  "title": "Nhặt được ví tại thư viện",
+  "description": "Tôi nhặt được một chiếc ví gần quầy mượn sách.",
+  "category": "WALLET",
+  "location": "Thư viện khu A",
+  "occurredAt": "2026-12-08T09:00:00+07:00"
+}
+```
+
+Để thử loại tin còn lại, tôi đổi `type` thành `LOST`, tiêu đề thành “Tìm ví thất lạc ở thư viện” và sửa mô tả theo lời người mất. Với cả hai loại, backend tạo `reportId`, lấy `ownerId` từ token và ghép `createdAt#reportId` cho `feedSK` và `ownerSK`.
+
+**Sáu ca kiểm thử API tạo bài**
 
 | Hạng mục | Kết quả mong đợi |
 | --- | --- |
-| Bucket dev | Bucket owner enforced, Block Public Access bật, mã hóa mặc định SSE-S3 theo thiết kế. |
-| Key thử nghiệm | `reports/demo-A/R001/vi-demo.jpg` chỉ dùng để kiểm tra lưu trữ. |
-| Key do backend tạo | `reports/{ownerId}/{reportId}/{imageId}` được dựng sau khi kiểm tra quyền. |
-| CORS trên S3 | Đúng origin của ứng dụng, PUT và GET, cho phép `Content-Type` và `If-None-Match`. |
-| CORS trên HTTP API | Đúng origin, POST và GET, cho phép `Authorization` và `Content-Type`. |
+| T1 · FOUND | 201, UUID mới, `status=OPEN` và `feedPK=FOUND#OPEN`. |
+| T2 · LOST | 201, UUID khác và `feedPK=LOST#OPEN`. |
+| T3 · Thiếu token | 401, không tạo bản ghi. |
+| T4 · Thiếu tiêu đề hoặc thời gian tương lai | 400 trước khi gọi PutItem. |
+| T5 · Tự truyền ownerId | 400 vì trường này nằm ngoài hợp đồng đầu vào. |
+| T6 · Đối chiếu UUID | Hai bài thuộc đúng người đăng và xuất hiện trong đúng nhóm sau khi chỉ mục đồng bộ. |

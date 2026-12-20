@@ -8,11 +8,11 @@ pre: " 4. "
 
 Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi đã tham gia 3 sự kiện. Mỗi sự kiện đều mang đến những trải nghiệm đáng nhớ, giúp tôi tiếp thu kiến thức mới, mở rộng góc nhìn về công nghệ và kết nối với cộng đồng Cloud & AI.
 
-## [Event 1 – Buildrathon Kickoff: Code the Future with CMC Global](4.1-event1/)
+## [Event 1 - Buildrathon Kickoff: Code the Future with CMC Global](4.1-event1/)
 
-**Tên sự kiện:** Buildrathon Kickoff: Code the Future with CMC Global – Bứt phá sự nghiệp trong kỷ nguyên Cloud & Generative AI.
+**Tên sự kiện:** Buildrathon Kickoff: Code the Future with CMC Global - Bứt phá sự nghiệp trong kỷ nguyên Cloud & Generative AI.
 
-**Thời gian:** 09:00 – 12:00, ngày 26/09/2026.
+**Thời gian:** 09:00 - 12:00, ngày 26/09/2026.
 
 **Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh.
 
@@ -20,11 +20,11 @@ Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi đã th
 
 ---
 
-## [Event 2 – AWS Cloud & AI Day Hanoi 2026](4.2-event2/)
+## [Event 2 - AWS Cloud & AI Day Hanoi 2026](4.2-event2/)
 
-**Tên sự kiện:** AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City.
+**Tên sự kiện:** AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City.
 
-**Thời gian:** 08:00 – 17:00, ngày 29/09/2026.
+**Thời gian:** 08:00 - 17:00, ngày 29/09/2026.
 
 **Địa điểm:** Văn phòng AWS Việt Nam, Bitexco Financial Tower, số 2 Hải Triều, TP. Hồ Chí Minh.
 
@@ -32,11 +32,11 @@ Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi đã th
 
 ---
 
-## [Event 3 – Fireside Chat with Dr. Werner Vogels](4.3-event3/)
+## [Event 3 - Fireside Chat with Dr. Werner Vogels](4.3-event3/)
 
-**Tên sự kiện:** Fireside Chat with Dr. Werner Vogels – Navigating the Future of Cloud & AI in Vietnam.
+**Tên sự kiện:** Fireside Chat with Dr. Werner Vogels - Navigating the Future of Cloud & AI in Vietnam.
 
-**Thời gian:** 08:30 – 12:00, ngày 02/10/2026.
+**Thời gian:** 08:30 - 12:00, ngày 02/10/2026.
 
 **Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh.
 

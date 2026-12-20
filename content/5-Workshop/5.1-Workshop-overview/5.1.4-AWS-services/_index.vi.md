@@ -13,8 +13,8 @@ pre: "<b>5.1.4. </b>"
 | DynamoDB Streams                   | Xử lý sự kiện            | Kích hoạt Lambda khi dữ liệu thay đổi để đồng bộ, xử lý AI, đối sánh và thông báo. |
 | Amazon Cognito                     | Xác thực người dùng      | Quản lý đăng ký, đăng nhập và xác thực người dùng bằng JWT Token. |
 | AWS Lambda                         | Xử lý nghiệp vụ          | Thực hiện các chức năng Backend, đồng bộ dữ liệu, xử lý AI, tìm kiếm và thông báo. |
-| Amazon API Gateway – HTTP API      | Giao tiếp Backend        | Tiếp nhận và chuyển tiếp yêu cầu từ Frontend đến Lambda. |
-| Amazon API Gateway – WebSocket API | Thông báo thời gian thực | Quản lý kết nối và hỗ trợ gửi thông báo đối sánh đến người dùng. |
+| Amazon API Gateway - HTTP API      | Giao tiếp Backend        | Tiếp nhận và chuyển tiếp yêu cầu từ Frontend đến Lambda. |
+| Amazon API Gateway - WebSocket API | Thông báo thời gian thực | Quản lý kết nối và hỗ trợ gửi thông báo đối sánh đến người dùng. |
 | Amazon Bedrock                     | Trí tuệ nhân tạo         | Sử dụng Nova Lite và Nova Multimodal Embeddings để phân tích hình ảnh và tạo embedding. |
 | Amazon S3 Vectors                  | Lưu trữ vector           | Lưu trữ vector embedding 1024 chiều, phục vụ tìm kiếm tương đồng và đối sánh tự động. |
 | AWS Amplify Hosting                | Triển khai Frontend      | Lưu trữ và phân phối ứng dụng web React và TypeScript. |
@@ -41,6 +41,6 @@ Tài khoản AWS triển khai LostLink sử dụng IAM Role `AccountFullAccessRo
 | Phương thức truy cập | Assume Role |
 | Max Session Duration | 12 giờ |
 
-![IAM Role Permissions](/fcj-workshop-quangiaman/static/images/5-Workshop/5.1.4/evidence-02.png)
+![IAM Role Permissions](../../../../images/5-workshop/5.1.4/evidence-02.png)
 
 Tài khoản triển khai và [Execution Role của Lambda](../../5.3-iam/) có phạm vi quyền riêng. LostLink dùng hai nhóm Amazon Cognito `Admin` và `User` để phân quyền người dùng ứng dụng.

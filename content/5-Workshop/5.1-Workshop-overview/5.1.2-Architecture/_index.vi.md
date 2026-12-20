@@ -5,7 +5,7 @@ chapter: false
 pre: "<b>5.1.2. </b>"
 ---
 
-![Kiến trúc mục tiêu LostLink trên AWS](/fcj-workshop-quangiaman/static/images/2-Proposal/lostlink-architecture.png)
+![Kiến trúc mục tiêu LostLink trên AWS](../../../../images/2-Proposal/lostlink-architecture.png)
 
 ### Kiến trúc mục tiêu
 
@@ -15,11 +15,11 @@ Xem [vai trò của từng dịch vụ](../5.1.4-aws-services/) và [luồng x�
 
 ### AWS Region triển khai
 
-- **Asia Pacific (Sydney) – `ap-southeast-2`:** Triển khai các tài nguyên chính của hệ thống, bao gồm Amazon S3, Amazon DynamoDB, AWS Lambda, Amazon Cognito, Amazon API Gateway, Amazon S3 Vectors, AWS Amplify và Amazon CloudWatch.
-- **US East (N. Virginia) – `us-east-1`:** Endpoint Amazon Bedrock phục vụ phân tích hình ảnh và tạo vector embedding bằng Nova Lite và Nova Multimodal Embeddings.
+- **Asia Pacific (Sydney) - `ap-southeast-2`:** Triển khai các tài nguyên chính của hệ thống, bao gồm Amazon S3, Amazon DynamoDB, AWS Lambda, Amazon Cognito, Amazon API Gateway, Amazon S3 Vectors, AWS Amplify và Amazon CloudWatch.
+- **US East (N. Virginia) - `us-east-1`:** Endpoint Amazon Bedrock phục vụ phân tích hình ảnh và tạo vector embedding bằng Nova Lite và Nova Multimodal Embeddings.
 
 AWS IAM hoạt động ở phạm vi toàn cục (Global), trong khi AWS Budgets quản lý ngân sách ở cấp tài khoản (Account-level).
 
 Đăng nhập AWS Management Console. Trong danh sách Region, chọn **Asia Pacific (Sydney)** và xác nhận mã `ap-southeast-2`.
 
-![Lựa chọn AWS Region Sydney](/fcj-workshop-quangiaman/static/images/5-Workshop/5.1.2/evidence-01.png)
+![Lựa chọn AWS Region Sydney](../../../../images/5-workshop/5.1.2/evidence-01.png)

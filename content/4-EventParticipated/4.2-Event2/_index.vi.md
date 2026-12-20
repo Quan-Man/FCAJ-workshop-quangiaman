@@ -6,11 +6,11 @@ chapter: false
 pre: " 4.2. "
 ---
 
-# Bài thu hoạch “AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City”
+# Bài thu hoạch “AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City”
 
-**Tên sự kiện:** AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City.
+**Tên sự kiện:** AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City.
 
-**Thời gian tham dự:** 08:00 – 17:00, ngày 29/09/2026.
+**Thời gian tham dự:** 08:00 - 17:00, ngày 29/09/2026.
 
 **Địa điểm:** Văn phòng AWS Việt Nam, Bitexco Financial Tower, số 2 Hải Triều, TP. Hồ Chí Minh.
 
@@ -77,28 +77,28 @@ Khi thiết kế một tính năng mới, tôi muốn viết thêm một ca ki�
 
 ### Một số hình ảnh khi tham gia sự kiện
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 1](AWSCLOUD/IMG_confirm.png)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 1](AWSCLOUD/IMG_confirm.png)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 1](AWSCLOUD/IMG_7933.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 1](AWSCLOUD/IMG_7933.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 2](AWSCLOUD/IMG_7936.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 2](AWSCLOUD/IMG_7936.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 3](AWSCLOUD/IMG_7940.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 3](AWSCLOUD/IMG_7940.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 4](AWSCLOUD/IMG_7941.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 4](AWSCLOUD/IMG_7941.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 5](AWSCLOUD/IMG_7943.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 5](AWSCLOUD/IMG_7943.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 6](AWSCLOUD/IMG_7944.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 6](AWSCLOUD/IMG_7944.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 7](AWSCLOUD/IMG_7945.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 7](AWSCLOUD/IMG_7945.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 8](AWSCLOUD/IMG_7947.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 8](AWSCLOUD/IMG_7947.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 9](AWSCLOUD/IMG_7949.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 9](AWSCLOUD/IMG_7949.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 10(AWSCLOUD/IMG_7950.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 10(AWSCLOUD/IMG_7950.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 11](AWSCLOUD/IMG_7951.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 11](AWSCLOUD/IMG_7951.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 12](AWSCLOUD/IMG_7952.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 12](AWSCLOUD/IMG_7952.JPG)

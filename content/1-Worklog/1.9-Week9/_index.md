@@ -1,46 +1,70 @@
 ---
 title: "Week 9 Worklog"
-date: 2026-11-23
+date: 2026-11-30
 weight: 9
 chapter: false
-pre: " <b> 1.9. </b> "
+pre: " 1.9. "
 ---
 
-### Week 9 Objectives:
+### Week 9 Objectives
 
-- Set up three application tables and four indexes for LostLink.
-- Check the design with an open report, a reserved report, an accepted claim and a pending handover.
+- Prepare report image storage, check upload and read permissions and define how the backend constructs keys.
+- This week covers storage infrastructure and the access rules for the image API.
 
-### Tasks to be carried out this week:
+### Tasks to be carried out this week
+
+**Backend work · Private image storage on S3**
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Monday | **Selecting keys for each record type**<br>I kept `reportId` as the single key for a report so the API can retrieve it after creation. On Claims I distinguished the attribute names `PK` and `SK` from stored values. For example, claim C001 uses `CLAIM#C001` and `META`. For Matches I documented where to obtain the `matchId` from an accepted claim.<br>*Deliverable* — Three table keys | 23/11/2026 | 23/11/2026 | BE01 · DynamoDB<br>[DynamoDB tutorial](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedDynamoDB.html) |
-| Tuesday | **Separating the public feed from a poster’s history**<br>I combined report type and status into `feedPK`. Two found-item reports belong to different groups once one has a selected recipient. The sort value combines a UTC timestamp with the report ID. A stable `ownerId` allows the poster to find both open and reserved reports in the same history.<br>*Deliverable* — ByFeed and ByOwner | 24/11/2026 | 24/11/2026 | BE01 · DynamoDB<br>[Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
-| Wednesday | **Limiting what the claim indexes contain**<br>I used `ByReport` for incoming claims and `ByClaimant` for claims a user submitted. With `KEYS_ONLY`, the query returns identifiers for a follow-up read. I specified an authorization check before any verification details are returned. Projection alone cannot enforce privacy.<br>*Deliverable* — ByReport and ByClaimant | 25/11/2026 | 25/11/2026 | BE01 · DynamoDB<br>[Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
-| Thursday | **Building fixtures that expose status errors**<br>I used two reports by the same poster to separate owner-key errors from feed-key errors. R001 is an open wallet report. R002 is a set of keys reserved for a recipient. B’s claim C001 points to R002, and M001 records the pending handover. If both reports appear in the open feed, I inspect the stored `feedPK` on each item.<br>*Deliverable* — Four test items | 26/11/2026 | 26/11/2026 | BE01 · DynamoDB<br>[Data modelling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html) |
-| Friday | **Checking lookup paths and index propagation**<br>I wrote a procedure for empty query results. First I inspect the base item, including the spelling and types of both GSI keys. Then I check the selected index and retry after a short interval. For the handover I read C001 from Claims to retrieve the actual `matchId` instead of inferring it from the fixture sequence.<br>*Deliverable* — Five reference reads | 27/11/2026 | 27/11/2026 | BE01 · DynamoDB<br>[Read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
+| Monday | Defining the image storage boundary | 30/11/2026 | 30/11/2026 | Amazon S3 · [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
+| Tuesday | Checking the R001 test image | 01/12/2026 | 01/12/2026 | Amazon S3 · [S3 tutorial](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html) |
+| Wednesday | Comparing three ways to read one image | 02/12/2026 | 02/12/2026 | Amazon S3 · [Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
+| Thursday | Preparing for browser uploads | 03/12/2026 | 03/12/2026 | Amazon S3 · [S3 CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html) |
+| Friday | Reconciling abandoned uploads | 04/12/2026 | 04/12/2026 | Amazon S3 · [Object versions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) |
 
-### Week 9 Achievements:
+#### Monday · 30/11 · Defining the image storage boundary
 
-- I produced a screen-to-key map and five reference lookups. Both Reports indexes use ALL. Both Claims indexes use KEYS_ONLY. Handovers are read by known ID, so Matches needs no additional index for this scope.
-- A report status change must update the derived `feedPK` along with `status`. Updating only the status can leave the item in its old feed group. I added this check to the acceptance criteria for future updates.
+I checked that the development bucket shared the backend Region and reserved a prefix for report images. I recorded object ownership, the four public-access settings and default encryption. This path holds illustrations that community members may see. Evidence submitted to prove ownership requires a separate read policy.
 
-**Index definitions**
+*Deliverable* — Bucket settings
 
-| Table | GSI | Partition key | Sort key | Projection |
-| --- | --- | --- | --- | --- |
-| Reports | ByFeed | `feedPK` | `feedSK` | ALL |
-| Reports | ByOwner | `ownerId` | `ownerSK` | ALL |
-| Claims | ByReport | `reportId` | `reportSK` | KEYS_ONLY |
-| Claims | ByClaimant | `claimantId` | `claimantSK` | KEYS_ONLY |
+#### Tuesday · 01/12 · Checking the R001 test image
 
-**Five lookups on the sample dataset**
+I chose an object photo without visible personal documents and recorded its byte length and filename. Each segment of the test key identifies the owner, report or image. I compared the stored object with the source and marked `demo-A` as a fixture. The live workflow constructs the key from authenticated identity data.
+
+*Deliverable* — Object metadata
+
+#### Wednesday · 02/12 · Comparing three ways to read one image
+
+I compared an authorized console session, an unsigned object URL and a temporary signed link. All three must refer to the same key for a fair comparison. For the anonymous check I used a private window and inspected the URL. I removed signature parameters before including any response in the report.
+
+*Deliverable* — Read access matrix
+
+#### Thursday · 03/12 · Preparing for browser uploads
+
+I obtained the expected origin from the frontend side and checked scheme, hostname and port. The API receives a JWT, while the file request goes directly to S3 using the signature. I listed methods and headers for each destination so a browser failure can be traced to the correct configuration.
+
+*Deliverable* — CORS settings
+
+#### Friday · 04/12 · Reconciling abandoned uploads
+
+I documented a successful upload followed by a lost connection before confirmation. The object can exist in the bucket without appearing in `imageKeys`. Before removing test data I check the report, upload time and processing state. A newly uploaded image may still be awaiting confirmation.
+
+*Deliverable* — Reconciliation rules
+
+### Week 9 Achievements
+
+- I consolidated key naming, storage location, CORS settings and criteria for spotting unlinked images. The handover includes the bucket name, Region and ownership rules.
+- I use the failing request’s hostname to decide where to start. For S3 I check the signature and headers. For the gateway I check the route, JWT and application permissions.
+- I distinguish two cases when helping the web team. If preflight fails, I compare the origin, method and headers. If S3 receives the PUT but rejects it, I review expiry and signed headers before changing the configuration.
+
+**Settings and conventions for the image API**
 
 | Item | Expected outcome |
 | --- | --- |
-| Q1 · ByFeed | `feedPK=FOUND#OPEN` returns R001. R002 belongs to `FOUND#RESERVED`. |
-| Q2 · ByOwner | `ownerId=demo-A` returns both R001 and R002. |
-| Q3 · ByReport | `reportId=R002` returns the keys `CLAIM#C001` and `META`. |
-| Q4 · ByClaimant | `claimantId=demo-B` should lead to the same C001 claim. |
-| Q5 · Matches | `matchId=M001` corresponds to `AWAITING_HANDOVER`. |
+| Development bucket | Bucket owner enforced, Block Public Access enabled and SSE-S3 as the planned default encryption. |
+| Test key | `reports/demo-A/R001/vi-demo.jpg` is a storage fixture only. |
+| Backend-generated key | `reports/{ownerId}/{reportId}/{imageId}` is constructed after an ownership check. |
+| S3 CORS | Use the application origin, PUT and GET, and allow `Content-Type` and `If-None-Match`. |
+| HTTP API CORS | Use the application origin, POST and GET, and allow `Authorization` and `Content-Type`. |

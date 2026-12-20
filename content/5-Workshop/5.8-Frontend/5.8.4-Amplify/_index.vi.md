@@ -14,7 +14,7 @@ LostLink sử dụng AWS Amplify Gen 3 để tự động build và triển khai
 | **Thông số** | **Giá trị** |
 | --- | --- |
 | Application name | `lostlink-frontend` |
-| AWS Region | Asia Pacific (Sydney) – `ap-southeast-2` |
+| AWS Region | Asia Pacific (Sydney) - `ap-southeast-2` |
 | Source provider | GitHub |
 | Repository | [QuocDat485/LostLinkProject](https://github.com/QuocDat485/LostLinkProject) |
 | Branch | `main` |
@@ -96,12 +96,12 @@ Sau khi hoàn thành triển khai Frontend, tiếp tục kiểm thử và giám 
 
 #### Cấu hình Amplify Application
 
-![Cấu hình Amplify Application](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.4/amplify-app-configuration.png)
+![Cấu hình Amplify Application](../../../../images/5-workshop/5.8.4/amplify-app-configuration.png)
 
 #### Cấu hình môi trường Production
 
-![Cấu hình Production Environment](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.4/amplify-production-settings.png)
+![Cấu hình Production Environment](../../../../images/5-workshop/5.8.4/amplify-production-settings.png)
 
 #### Kết quả triển khai Frontend
 
-![Kết quả triển khai Frontend](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.4/amplify-deployment-success.png)
+![Kết quả triển khai Frontend](../../../../images/5-workshop/5.8.4/amplify-deployment-success.png)

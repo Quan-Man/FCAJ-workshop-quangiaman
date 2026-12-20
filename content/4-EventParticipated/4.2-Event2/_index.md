@@ -6,11 +6,11 @@ chapter: false
 pre: " 4.2. "
 ---
 
-# Summary Report “AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City”
+# Summary Report “AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City”
 
-**Event name:** AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City.
+**Event name:** AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City.
 
-**Attendance:** 08:00 – 17:00, 29 September 2026.
+**Attendance:** 08:00 - 17:00, 29 September 2026.
 
 **Venue:** AWS Vietnam Office, Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City.
 
@@ -85,18 +85,18 @@ For each new feature, I want a test in which a legitimately signed-in user reque
 
 ### Some Event Photos
 
-![AWS Cloud & AI Day Hanoi 2026 – Evidence 1](../../images/report/image12.png)
+![AWS Cloud & AI Day Hanoi 2026 - Evidence 1](../../images/report/image12.png)
 
-![AWS Cloud & AI Day Hanoi 2026 – Evidence 2](../../images/report/image13.png)
+![AWS Cloud & AI Day Hanoi 2026 - Evidence 2](../../images/report/image13.png)
 
-![AWS Cloud & AI Day Hanoi 2026 – Evidence 3](../../images/report/29_09_2026.jpg)
+![AWS Cloud & AI Day Hanoi 2026 - Evidence 3](../../images/report/29_09_2026.jpg)
 
 *AWS Cloud & AI Day Hanoi 2026 at the Ho Chi Minh City watch party.*
 
 ### References
 
-- [AWS – Hanoi event overview](https://aws.amazon.com/events/cloud-day-hanoi/)
-- [AWS – Agenda and HCMC Watch Party session DVT205](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
-- [AWS Builder Center – Ho Chi Minh City watch party announcement](https://builder.aws.com/post/3JPC5pe2ZdvsCp134Z1ntLhF3fp_p/aws-cloud-and-ai-day-vietnam-2026-watch-party-in-ho-chi-minh-city-sep-29)
-- [Vietnam Ministry of Science and Technology – Remarks by Deputy Minister Hoàng Minh](https://mst.gov.vn/ai-viet-nam-tu-mo-rong-ha-tang-den-bai-toan-bien-cong-nghe-thanh-gia-tri-19726093007364899.htm)
-- [SoftwareOne Vietnam – Recap of Nguyễn Hữu Toàn’s talk](https://vn.linkedin.com/posts/softwareone-vietnam_softwareone-aws-awscloudaiday-activity-7511018338488078336-eg8G)
+- [AWS - Hanoi event overview](https://aws.amazon.com/events/cloud-day-hanoi/)
+- [AWS - Agenda and HCMC Watch Party session DVT205](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
+- [AWS Builder Center - Ho Chi Minh City watch party announcement](https://builder.aws.com/post/3JPC5pe2ZdvsCp134Z1ntLhF3fp_p/aws-cloud-and-ai-day-vietnam-2026-watch-party-in-ho-chi-minh-city-sep-29)
+- [Vietnam Ministry of Science and Technology - Remarks by Deputy Minister Hoàng Minh](https://mst.gov.vn/ai-viet-nam-tu-mo-rong-ha-tang-den-bai-toan-bien-cong-nghe-thanh-gia-tri-19726093007364899.htm)
+- [SoftwareOne Vietnam - Recap of Nguyễn Hữu Toàn’s talk](https://vn.linkedin.com/posts/softwareone-vietnam_softwareone-aws-awscloudaiday-activity-7511018338488078336-eg8G)

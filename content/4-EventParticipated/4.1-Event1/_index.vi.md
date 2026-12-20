@@ -8,13 +8,13 @@ pre: " 4.1. "
 
 # Bài thu hoạch “Buildrathon Kickoff: Code the Future with CMC Global”
 
-**Tên sự kiện:** Buildrathon Kickoff: Code the Future with CMC Global – Bứt phá sự nghiệp trong kỷ nguyên Cloud & Generative AI.
+**Tên sự kiện:** Buildrathon Kickoff: Code the Future with CMC Global - Bứt phá sự nghiệp trong kỷ nguyên Cloud & Generative AI.
 
-**Thời gian tham dự:** 09:00 – 12:00, ngày 26/09/2026.
+**Thời gian tham dự:** 09:00 - 12:00, ngày 26/09/2026.
 
 **Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh.
 
-**Đơn vị tổ chức:** AWS Study Group – FCAJ, đồng hành cùng CMC Global.
+**Đơn vị tổ chức:** AWS Study Group - FCAJ, đồng hành cùng CMC Global.
 
 **Vai trò tham gia:** Người tham dự (Attendee).
 
@@ -28,9 +28,9 @@ Buổi khởi động giới thiệu thử thách Buildrathon, mục tiêu và t
 
 Theo ghi chép của tôi tại sự kiện, các diễn giả và đại diện tham gia chia sẻ gồm những anh chị sau.
 
-- **Thiện Lữ** – Program Manager, FCAJ.
-- **Trường Bùi** – Tech Lead, CMC Global.
-- **Phong Phạm** – Program Manager, FCAJ.
+- **Thiện Lữ** - Program Manager, FCAJ.
+- **Trường Bùi** - Tech Lead, CMC Global.
+- **Phong Phạm** - Program Manager, FCAJ.
 
 ### Nội Dung Nổi Bật
 
@@ -65,8 +65,8 @@ Sau sự kiện, tôi muốn tạo bộ câu hỏi kiểm thử ngay từ lúc c
 
 ### Một số hình ảnh khi tham gia sự kiện
 
-![Buildrathon Kickoff – Minh chứng 1](26-9-event.jpg)
+![Buildrathon Kickoff - Minh chứng 1](26-9-event.jpg)
 
-![Buildrathon Kickoff – Minh chứng 2](26-9-event-2.jpg)
+![Buildrathon Kickoff - Minh chứng 2](26-9-event-2.jpg)
 
-![Buildrathon Kickoff – Minh chứng 3](26-9-event-3.jpg)
+![Buildrathon Kickoff - Minh chứng 3](26-9-event-3.jpg)

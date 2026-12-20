@@ -5,7 +5,7 @@ chapter: false
 pre: "<b>5.1.1. </b>"
 ---
 
-LostLink – Intelligent Lost & Found Network using Multimodal AI on AWS helps connect people who lose items with people who find them. Users submit LOST or FOUND reports. The target system supports text/image search and cross-report matching.
+LostLink - Intelligent Lost & Found Network using Multimodal AI on AWS helps connect people who lose items with people who find them. Users submit LOST or FOUND reports. The target system supports text/image search and cross-report matching.
 
 ### Workshop objectives
 

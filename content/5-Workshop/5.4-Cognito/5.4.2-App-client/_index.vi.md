@@ -71,12 +71,12 @@ App Client được sử dụng để kết nối ứng dụng web LostLink vớ
 
 #### Cấu hình tạo App Client
 
-![Cấu hình tạo App Client](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.2/cognito-create-app-client.png)
+![Cấu hình tạo App Client](../../../../images/5-workshop/5.4.2/cognito-create-app-client.png)
 
 #### Cấu hình Authentication Flows và Token
 
-![Cấu hình Authentication Flows và Token](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.2/cognito-app-client-configuration.png)
+![Cấu hình Authentication Flows và Token](../../../../images/5-workshop/5.4.2/cognito-app-client-configuration.png)
 
 #### Kết quả tạo App Client
 
-![App Client của LostLink](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.2/cognito-app-client-overview.png)
+![App Client của LostLink](../../../../images/5-workshop/5.4.2/cognito-app-client-overview.png)

@@ -7,7 +7,7 @@ pre: "<b>5.8.2. </b>"
 
 Connect the frontend to Cognito and the backend using the settings prepared in sections [5.4](../../5.4-cognito/) and [5.7](../../5.7-api-gateway/).
 
-### 1. Environment Variables – Cognito
+### 1. Environment Variables - Cognito
 
 1. Prepare the frontend environment configuration file.
 2. Configure the AWS Region.

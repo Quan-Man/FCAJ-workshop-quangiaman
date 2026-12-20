@@ -1,53 +1,78 @@
 ---
 title: "Week 12 Worklog"
-date: 2026-12-14
+date: 2026-12-21
 weight: 12
 chapter: false
-pre: " <b> 1.12. </b> "
+pre: " 1.12. "
 ---
+### Week 12 Objectives
 
-### Week 12 Objectives:
+- Learn to describe Amazon S3 data in the AWS Glue Data Catalog and query it with SQL in Amazon Athena.
+- Revisit the library example from week 4 to compare retrieving individual loans in DynamoDB with aggregating borrowing history by date.
+- Check data completeness before assessing how partitions and file formats affect the amount of data read.
 
-- Complete URL issuance, private upload, confirmation and viewing.
-- Check retries and interrupted operations across S3 and DynamoDB, then prepare the backend handover.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | Task | Start Date | Planned Completion | Reference Material |
 | --- | --- | --- | --- | --- |
-| Monday | **Preparing the image function**<br>I checked the Python runtime, x86_64 architecture and Linux build of Pillow. I configured the table and bucket separately and checked read and update access to Reports and object permissions under the report prefix. The creation route remains attached to BE03 while the three image routes use BE04.<br>*Deliverable* — Lambda package | 14/12/2026 | 14/12/2026 | BE04 · Presigned URL<br>[First Lambda function](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html) |
-| Tuesday | **Checking ownership before issuing a URL**<br>I used the API-issued `reportId`, compared the owner with the caller’s `sub` and checked that the report was open. Once eligible, the backend generates the image ID, key and PUT URL. I used B for a denial case on A’s report, keeping the file metadata unchanged so identity is the only variable.<br>*Deliverable* — Upload contract | 15/12/2026 | 15/12/2026 | BE04 · Presigned URL<br>[Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
-| Wednesday | **Validating the actual file**<br>I sent the binary body with the signed headers and checked the stored object’s actual length. During confirmation the handler checks the format, dimensions and whether Pillow can decode the image. I included a text file labelled as JPEG to test the case where S3 accepts the bytes but the application refuses to attach them.<br>*Deliverable* — File validation | 16/12/2026 | 16/12/2026 | BE04 · Presigned URL<br>[Prevent overwrites](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) |
-| Thursday | **Handling repeated and concurrent confirmations**<br>I tracked `imageKeys` and `version` around confirmation. The conditional update checks ownership, status, version, remaining capacity and whether the key is already present. I distinguished two confirmations of the same image from two different images competing for the last slot. In the latter case the second writer must recheck the latest state.<br>*Deliverable* — UpdateItem conditions | 17/12/2026 | 17/12/2026 | BE04 · Presigned URL<br>[Conditional writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
-| Friday | **Reconciling the workflow and preparing handover**<br>I followed one report ID from the creation response to the S3 object and the entry in the image list. For each error case I recorded which layer should reject it and what state must remain unchanged. I prepared sample requests, environment variable names and log lookup notes, excluding tokens and signed links from the handover material.<br>*Deliverable* — Backend handover | 18/12/2026 | 18/12/2026 | BE04 · Presigned URL<br>[Lambda logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html) |
+| Monday | Preparing practice data in Amazon S3 | 21/12/2026 | 21/12/2026 | [Getting started with Athena](https://docs.aws.amazon.com/athena/latest/ug/getting-started.html) · [Data partitioning](https://docs.aws.amazon.com/athena/latest/ug/partitions.html) · [S3, Glue and Athena tutorial on YouTube](https://www.youtube.com/watch?v=Wkpl66NaqEA) |
+| Tuesday | Discovering a schema with an AWS Glue crawler | 22/12/2026 | 22/12/2026 | [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) · [Setting up a crawler](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html) |
+| Wednesday | Reconciling SQL results with the source | 23/12/2026 | 23/12/2026 | [Querying with Athena](https://docs.aws.amazon.com/athena/latest/ug/getting-started.html) · [Managing query results](https://docs.aws.amazon.com/athena/latest/ug/querying.html) |
+| Thursday | Comparing CSV and Parquet on the same dataset | 24/12/2026 | 24/12/2026 | [Columnar storage](https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html) · [CTAS](https://docs.aws.amazon.com/athena/latest/ug/ctas.html) · [Query statistics](https://docs.aws.amazon.com/athena/latest/ug/query-stats.html) |
+| Friday | Reproducing the lab and cleaning up | 25/12/2026 | 25/12/2026 | [Managing partitions](https://docs.aws.amazon.com/athena/latest/ug/partitions.html) · [Athena query results](https://docs.aws.amazon.com/athena/latest/ug/querying.html) · [Monitoring costs](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html) |
 
-### Week 12 Achievements:
+#### Monday · 21/12 · Preparing practice data in Amazon S3
 
-- I compiled three image routes, nine test cases and a report-level reconciliation checklist. The handover relates the API response, S3 object, key list and record version. Cases without logs or screenshots should be flagged for another run.
-- A successful PUT establishes that S3 received the object. Linking it to a report also requires confirmation, access checks and an updated record. Distinguishing those states makes it easier to choose which operation to retry without creating another report.
-- Across the four project weeks I focused on storage and queries, two Lambda functions, S3 access and API contracts. I used the report UUID to reconcile state across services. For claims and handovers, the scope here covers table design, sample records and queries. Verifying the corresponding business APIs requires separate execution evidence.
+I will create synthetic library data with a loan ID, book ID, loan date and loan duration. I will place two days of records under `loan_date=2026-12-01/` and `loan_date=2026-12-02/`, separate from query results. Before uploading to S3, I will count rows and distinct IDs per day to establish a baseline.
 
-**From report ID to confirmed image**
+#### Tuesday · 22/12 · Discovering a schema with an AWS Glue crawler
 
-| Request | Check |
-| --- | --- |
-| `POST /reports/{reportId}/uploads` | Owner’s bearer token. Receive imageId, objectKey, uploadUrl and requiredHeaders. |
-| `PUT uploadUrl` | Send binary data directly to S3 with the signed Content-Type and `If-None-Match: *`. Omit the bearer token. |
-| `POST /reports/{reportId}/images/confirm` | Submit imageId as the poster. The first attachment moves version from 1 to 2 if no other update intervened. |
-| `GET /reports/{reportId}/images/{imageId}/url` | A signed-in member requests a downloadUrl for a linked image. The S3 download uses that temporary link. |
+I will create a practice database in the AWS Glue Data Catalog and point a crawler only at the input prefix. I will compare inferred names and types with the sample file, paying attention to book IDs with leading zeros. I will check both date partitions and identify which column comes from the path instead of the file.
 
-The sample implementation allows up to 5 images per report. Each still JPEG, PNG or WebP is limited to 5 MiB and 12 million pixels. The requested URL lifetime is 300 seconds. These are application settings.
+#### Wednesday · 23/12 · Reconciling SQL results with the source
 
-**Nine image workflow tests**
+I will use Athena to count rows and distinct loan IDs per day. I will add a duplicate to a test copy, rerun the query and identify the repeated ID. If the counts differ, I will also check for nulls before attributing the difference to duplicate records.
 
-| Item | Expected outcome |
-| --- | --- |
-| T1 · A uploads a valid image | Each step returns 200, the image is readable and the report contains one copy of the key. |
-| T2 · B requests an upload URL for A’s report | 403, no URL issued. |
-| T3 · Missing API token | 401 on an authenticated route. |
-| T4 · Repeat PUT to an existing key | With a valid URL and `If-None-Match: *`, S3 normally returns 412. |
-| T5 · Confirm before PUT | 409, image list unchanged. |
-| T6 · Text file labelled JPEG | Confirmation returns 415. Requesting a view URL for the unlinked image returns 404. |
-| T7 · Repeat confirmation on an open report | 200, no duplicate key and no further version increment. |
-| T8 · Expired PUT URL | S3 rejects a new upload. Request a fresh URL before retrying. |
-| T9 · Closed report or five images already attached | 409 when requesting another upload URL. |
+#### Thursday · 24/12 · Comparing CSV and Parquet on the same dataset
+
+I will use `CREATE TABLE AS SELECT` to write Parquet data to a separate S3 location. Keeping the records and partition layout consistent, I will select the same columns and compare results and bytes scanned across formats. I will then vary only the date filter to study partition pruning. I will record the actual measurements even if the sample is too small to show much difference.
+
+#### Friday · 25/12 · Reproducing the lab and cleaning up
+
+I will document the sequence for preparing files, updating the catalog and running queries so that I can reproduce the lab. I will add another day and check whether the table recognizes the new partition. I will save the SQL and comparison notes, disable any test schedule, remove lab-only resources and check S3 for both input files and query results.
+
+### Week 12 Achievements (Expected)
+
+- I plan to prepare sample files, a Glue Data Catalog table and SQL checks for daily loan counts.
+- I will compare CSV and Parquet using the query, partitions selected, result count and bytes scanned. I will compare efficiency only after confirming the results match.
+- I want to explain when a keyed lookup fits an individual user request and when aggregating files is appropriate for reporting.
+
+**Planned exercise**
+
+I will name the table `loans_csv`. Each file contains `loan_id`, `book_id` and `loan_days`. The `loan_date` column comes from the S3 partition. The rows below illustrate the baseline before injecting a duplicate.
+
+| loan_date | loan_id | book_id | loan_days |
+| --- | --- | --- | --- |
+| 2026-12-01 | L001 | B01 | 3 |
+| 2026-12-01 | L002 | B02 | 5 |
+| 2026-12-02 | L003 | B01 | 2 |
+| 2026-12-02 | L004 | B03 | 4 |
+
+```sql
+SELECT loan_date,
+       COUNT(*) AS row_count,
+       COUNT(DISTINCT loan_id) AS unique_loans,
+       SUM(loan_days) AS total_loan_days
+FROM loans_csv
+GROUP BY loan_date
+ORDER BY loan_date;
+```
+
+**Expected results for the sample**
+
+| loan_date | row_count | unique_loans | total_loan_days |
+| --- | --- | --- | --- |
+| 2026-12-01 | 2 | 2 | 8 |
+| 2026-12-02 | 2 | 2 | 6 |
+
+If I add a second copy of L003, 2 December will have three rows, two distinct IDs and eight loan days instead of six. This gives me a way to show why counting distinct IDs can produce the right count while the sum is still wrong.

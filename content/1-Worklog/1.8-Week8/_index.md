@@ -1,36 +1,79 @@
 ---
 title: "Week 8 Worklog"
-date: 2026-11-16
+date: 2026-11-23
 weight: 8
 chapter: false
-pre: " <b> 1.8. </b> "
+pre: " 1.8. "
 ---
 
-### Week 8 Objectives:
+### Week 8 Objectives
 
-- Combine serverless architecture study with the analysis of LostLink.
-- By Friday, settle the request flow, responsibilities, storage model and implementation order so backend work can begin in week 9.
+- Set up three application tables and four indexes for LostLink.
+- Check the design with an open report, a reserved report, an accepted claim and a pending handover.
 
-### Tasks to be carried out this week:
+### Tasks to be carried out this week
+
+**Backend work · DynamoDB tables and indexes**
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Monday | **Understanding the problem LostLink addresses**<br>After studying serverless architecture and how Amplify Hosting serves a web application, I worked through a campus scenario. A finds a wallet in the library and wants to return it. B wants to claim it and must provide a detail only the owner would know. I separated the public description, the claimant’s private evidence and the handover record. Each category leads to a different read-access decision for the API.<br>*Deliverable* — Problem statement | 16/11/2026 | 16/11/2026 | [Serverless Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)<br>[Amplify deployment](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html) |
-| Tuesday | **Comparing two ways to run the backend**<br>I compared a continuously running EC2 service with an HTTP API invoking Lambda per request. For a small community pilot I chose the latter to reduce server administration. I noted initialization latency, execution time limits and cross-service failures as issues to watch. I deferred cost estimates until usage data is available.<br>*Deliverable* — Trade-off analysis | 17/11/2026 | 17/11/2026 | [Serverless Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)<br>[Best practices for serverless developers · SVS401](https://www.youtube.com/watch?v=5wokwEtddtc) (YouTube · AWS Events) |
-| Wednesday | **Mapping screens to database operations**<br>I studied DynamoDB modelling and listed questions by role. Viewers need open reports, posters need their own submissions, owners need incoming claims and claimants need the claims they submitted. I mapped those views to four index queries. Once the handover ID is known, the detail view only needs a primary-key read.<br>*Deliverable* — Query map | 18/11/2026 | 18/11/2026 | [Data modelling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)<br>[Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)<br>[DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html) |
-| Thursday | **Defining the boundary between API calls and image transfer**<br>I studied URL signing and conditional writes in S3. I then separated report creation from the transfer of image bytes. The API returns a report ID that remains usable after a network interruption. Lambda checks ownership before issuing a URL, S3 receives the bytes and a confirmation step links the image in the database. I included a user closing the tab after uploading to account for unlinked objects.<br>*Deliverable* — Image workflow | 19/11/2026 | 19/11/2026 | [Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)<br>[Prevent overwrites](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) |
-| Friday | **Finalizing the architecture and implementation order**<br>I finalized the backend and database design, including the data written at each step, the service responsible and the errors returned to the client. Dependencies determine the implementation order. Tables precede report writes, the bucket precedes URL signing and an authenticated report must exist before a meaningful image ownership test.<br>*Deliverable* — Final architecture | 20/11/2026 | 20/11/2026 | [Serverless Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) |
+| Monday | Selecting keys for each record type | 23/11/2026 | 23/11/2026 | DynamoDB · [DynamoDB tutorial](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedDynamoDB.html) |
+| Tuesday | Separating the public feed from a poster’s history | 24/11/2026 | 24/11/2026 | DynamoDB · [Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Wednesday | Limiting what the claim indexes contain | 25/11/2026 | 25/11/2026 | DynamoDB · [Global secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Thursday | Building fixtures that expose status errors | 26/11/2026 | 26/11/2026 | DynamoDB · [Data modelling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html) |
+| Friday | Checking lookup paths and index propagation | 27/11/2026 | 27/11/2026 | DynamoDB · [Read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
 
-### Week 8 Achievements:
+#### Monday · 23/11 · Selecting keys for each record type
 
-- I set four implementation milestones for my role. BE01 covers tables and indexes, BE02 storage, BE03 report creation and BE04 images. Claim and handover records provide fixtures for checking the key design.
-- Separating small requests from file transfer had the largest impact. Users can retry an upload against the same report ID, but the backend needs confirmation and a way to handle abandoned objects.
+I kept `reportId` as the single key for a report so the API can retrieve it after creation. On Claims I distinguished the attribute names `PK` and `SK` from stored values. For example, claim C001 uses `CLAIM#C001` and `META`. For Matches I documented where to obtain the `matchId` from an accepted claim.
 
-**Architecture decisions on 20/11/2026**
+*Deliverable* — Three table keys
 
-| Component | Decision |
+#### Tuesday · 24/11 · Separating the public feed from a poster’s history
+
+I combined report type and status into `feedPK`. Two found-item reports belong to different groups once one has a selected recipient. The sort value combines a UTC timestamp with the report ID. A stable `ownerId` allows the poster to find both open and reserved reports in the same history.
+
+*Deliverable* — ByFeed and ByOwner
+
+#### Wednesday · 25/11 · Limiting what the claim indexes contain
+
+I used `ByReport` for incoming claims and `ByClaimant` for claims a user submitted. With `KEYS_ONLY`, the query returns identifiers for a follow-up read. I specified an authorization check before any verification details are returned. Projection alone cannot enforce privacy.
+
+*Deliverable* — ByReport and ByClaimant
+
+#### Thursday · 26/11 · Building fixtures that expose status errors
+
+I used two reports by the same poster to separate owner-key errors from feed-key errors. R001 is an open wallet report. R002 is a set of keys reserved for a recipient. B’s claim C001 points to R002, and M001 records the pending handover. If both reports appear in the open feed, I inspect the stored `feedPK` on each item.
+
+*Deliverable* — Four test items
+
+#### Friday · 27/11 · Checking lookup paths and index propagation
+
+I wrote a procedure for empty query results. First I inspect the base item, including the spelling and types of both GSI keys. Then I check the selected index and retry after a short interval. For the handover I read C001 from Claims to retrieve the actual `matchId` instead of inferring it from the fixture sequence.
+
+*Deliverable* — Five reference reads
+
+### Week 8 Achievements
+
+- I produced a screen-to-key map and five reference lookups. Both Reports indexes use ALL. Both Claims indexes use KEYS_ONLY. Handovers are read by known ID, so Matches needs no additional index for this scope.
+- A report status change must update the derived `feedPK` along with `status`. Updating only the status can leave the item in its old feed group. I added this check to the acceptance criteria for future updates.
+- I use R001 and R002 to distinguish two failure modes. If R002 still appears in the open feed, I inspect `status` and `feedPK` in the base table before considering index propagation delay. R002 should still appear in its owner’s list.
+
+**Index definitions**
+
+| Table | GSI | Partition key | Sort key | Projection |
+| --- | --- | --- | --- | --- |
+| Reports | ByFeed | `feedPK` | `feedSK` | ALL |
+| Reports | ByOwner | `ownerId` | `ownerSK` | ALL |
+| Claims | ByReport | `reportId` | `reportSK` | KEYS_ONLY |
+| Claims | ByClaimant | `claimantId` | `claimantSK` | KEYS_ONLY |
+
+**Five lookups on the sample dataset**
+
+| Item | Expected outcome |
 | --- | --- |
-| Web client and sign-in | React on Amplify Hosting with a Cognito user pool. My integration points are access-token handling and the allowed client origin. |
-| Request handling | API Gateway HTTP API validates JWTs. Python Lambda handlers enforce business rules, record access and input validation. |
-| Application data | DynamoDB holds Reports, Claims, Matches and four GSIs. Claim details are kept separate from report content. |
-| Images and diagnostics | Private S3 holds images. DynamoDB stores confirmed keys. CloudWatch groups diagnostic information by request ID. |
+| Q1 · ByFeed | `feedPK=FOUND#OPEN` returns R001. R002 belongs to `FOUND#RESERVED`. |
+| Q2 · ByOwner | `ownerId=demo-A` returns both R001 and R002. |
+| Q3 · ByReport | `reportId=R002` returns the keys `CLAIM#C001` and `META`. |
+| Q4 · ByClaimant | `claimantId=demo-B` should lead to the same C001 claim. |
+| Q5 · Matches | `matchId=M001` corresponds to `AWAITING_HANDOVER`. |

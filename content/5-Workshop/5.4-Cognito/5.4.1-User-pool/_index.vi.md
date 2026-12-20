@@ -12,7 +12,7 @@ LostLink sử dụng Amazon Cognito User Pool để quản lý đăng ký, đăn
 | --- | --- |
 | User Pool name | `lostlink-user-pool` |
 | User Pool ID | `ap-southeast-2_QQNI6E8eK` |
-| AWS Region | Asia Pacific (Sydney) – `ap-southeast-2` |
+| AWS Region | Asia Pacific (Sydney) - `ap-southeast-2` |
 | Feature plan | Essentials |
 | Sign-in identifier | Email |
 | Sign-in method | Password |
@@ -55,4 +55,4 @@ LostLink sử dụng Amazon Cognito User Pool để quản lý đăng ký, đăn
 
 #### Cognito User Pool của LostLink
 
-![Cognito User Pool của LostLink](/fcj-workshop-quangiaman/static/images/5-Workshop/5.4.1/cognito-user-pool-overview.png)
+![Cognito User Pool của LostLink](../../../../images/5-workshop/5.4.1/cognito-user-pool-overview.png)

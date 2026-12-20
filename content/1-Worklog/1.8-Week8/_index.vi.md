@@ -1,36 +1,79 @@
 ---
 title: "Worklog Tuần 8"
-date: 2026-11-16
+date: 2026-11-23
 weight: 8
 chapter: false
-pre: " <b> 1.8. </b> "
+pre: " 1.8. "
 ---
 
-### Mục tiêu tuần 8:
+### Mục tiêu tuần 8
 
-- Kết hợp tự học kiến trúc serverless với việc phân tích đồ án LostLink.
-- Cuối tuần, tôi cần chốt luồng xử lý, ranh giới trách nhiệm, mô hình lưu trữ và thứ tự triển khai để bắt đầu viết backend từ tuần 9.
+- Dựng ba bảng nghiệp vụ và bốn chỉ mục cho LostLink.
+- Tôi kiểm tra thiết kế bằng bộ dữ liệu kết hợp bài đang mở, bài đã chọn người nhận, yêu cầu được duyệt và lần bàn giao đang chờ.
 
-### Các công việc cần triển khai trong tuần này:
+### Các công việc cần triển khai trong tuần này
+
+**Phần việc phía máy chủ · Bảng và chỉ mục DynamoDB**
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| Thứ Hai | **Tìm hiểu vấn đề LostLink cần giải quyết**<br>Sau khi đọc phần tổng quan về kiến trúc serverless và cách Amplify Hosting phục vụ ứng dụng web, tôi thử mô tả một tình huống quen thuộc trong trường học. A nhặt được ví ở thư viện và muốn tìm người đánh rơi. B muốn nhận lại ví nhưng cần cung cấp một chi tiết mà chỉ chủ sở hữu biết. Tôi chia dữ liệu thành phần có thể công khai trên bài, thông tin do người yêu cầu cung cấp và dữ liệu xác nhận bàn giao. Cách chia này ảnh hưởng trực tiếp tới quyền đọc của API.<br>*Đầu ra* — Bản mô tả nhu cầu | 16/11/2026 | 16/11/2026 | [Kiến trúc serverless](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)<br>[Triển khai với Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html) |
-| Thứ Ba | **So sánh hai cách vận hành backend**<br>Tôi so sánh một dịch vụ chạy thường trực trên EC2 với HTTP API gọi Lambda theo từng yêu cầu. Với phạm vi thử nghiệm của một cộng đồng nhỏ, tôi chọn cách thứ hai để giảm phần việc quản trị máy chủ. Tôi ghi lại các điểm cần theo dõi gồm độ trễ khởi tạo, giới hạn thời gian xử lý và lỗi khi tích hợp các dịch vụ. Tôi không đưa ra dự báo chi phí khi chưa có số lượt dùng.<br>*Đầu ra* — So sánh phương án | 17/11/2026 | 17/11/2026 | [Kiến trúc serverless](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)<br>[Best practices for serverless developers · SVS401](https://www.youtube.com/watch?v=5wokwEtddtc) (YouTube · AWS Events) |
-| Thứ Tư | **Chuyển màn hình thành truy vấn**<br>Tôi đọc tài liệu về mô hình dữ liệu DynamoDB rồi lập danh sách câu hỏi theo vai trò. Người xem cần tin đang mở, người đăng cần các bài của mình, chủ bài cần danh sách yêu cầu và người gửi cần xem lại yêu cầu đã tạo. Tôi xác định bốn đường truy vấn cho những màn hình đó. Khi đã biết mã bàn giao, một lượt đọc theo khóa chính là đủ cho màn hình chi tiết.<br>*Đầu ra* — Bảng truy vấn | 18/11/2026 | 18/11/2026 | [Mô hình dữ liệu](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)<br>[Chỉ mục GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)<br>[Giao dịch DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html) |
-| Thứ Năm | **Thống nhất ranh giới giữa API và tệp ảnh**<br>Tôi tìm hiểu cơ chế ký URL và cách S3 ngăn ghi đè bằng điều kiện. Từ đó, tôi tách thao tác tạo bài khỏi quá trình gửi ảnh. API trả mã bài để người dùng tiếp tục nếu mạng gián đoạn. Lambda xác minh chủ bài trước khi ký URL, S3 nhận dữ liệu nhị phân và bước xác nhận mới cập nhật liên kết ảnh trong cơ sở dữ liệu. Tôi bổ sung tình huống người dùng đóng tab ngay sau khi upload để làm rõ cách xử lý ảnh chưa gắn.<br>*Đầu ra* — Luồng API ảnh | 19/11/2026 | 19/11/2026 | [URL ký sẵn](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)<br>[Chống ghi đè](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) |
-| Thứ Sáu | **Chốt kiến trúc và thứ tự triển khai**<br>Tôi chốt sơ đồ cho phạm vi backend và database, ghi rõ dữ liệu nào được ghi ở mỗi bước, dịch vụ nào chịu trách nhiệm và cách phía giao diện nhận lỗi. Tôi sắp xếp tiến độ theo các phụ thuộc. Cần bảng trước khi ghi bài, cần bucket trước khi ký URL và cần bài do người dùng thật tạo trước khi kiểm tra quyền thêm ảnh.<br>*Đầu ra* — Sơ đồ kiến trúc đã chốt | 20/11/2026 | 20/11/2026 | [Kiến trúc serverless](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) |
+| Thứ Hai | Chọn khóa cho từng loại dữ liệu | 23/11/2026 | 23/11/2026 | DynamoDB · [Thực hành DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedDynamoDB.html) |
+| Thứ Ba | Tách bảng tin và bài của tôi | 24/11/2026 | 24/11/2026 | DynamoDB · [Chỉ mục GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Thứ Tư | Giới hạn dữ liệu trên chỉ mục yêu cầu | 25/11/2026 | 25/11/2026 | DynamoDB · [Chỉ mục GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html) |
+| Thứ Năm | Tạo bộ dữ liệu có thể phát hiện nhầm trạng thái | 26/11/2026 | 26/11/2026 | DynamoDB · [Mô hình dữ liệu](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html) |
+| Thứ Sáu | Đối chiếu đường đọc và độ trễ chỉ mục | 27/11/2026 | 27/11/2026 | DynamoDB · [Tính nhất quán](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
 
-### Kết quả đạt được tuần 8:
+#### Thứ Hai · 23/11 · Chọn khóa cho từng loại dữ liệu
 
-- Tôi chốt bốn đầu việc của cá nhân theo thứ tự BE01 cho bảng và chỉ mục, BE02 cho lưu trữ, BE03 cho tạo bài và BE04 cho ảnh. Hai luồng gửi yêu cầu và bàn giao được mô hình hóa bằng dữ liệu mẫu để kiểm tra thiết kế khóa.
-- Quyết định có ảnh hưởng nhiều nhất là tách luồng gửi dữ liệu nhỏ khỏi luồng truyền tệp. Việc này cho phép người dùng thử tải ảnh lại với cùng mã bài, nhưng backend phải có bước xác nhận và phương án xử lý tệp bỏ dở.
+Tôi giữ `reportId` làm khóa duy nhất của một bài để API có thể đọc trực tiếp sau khi tạo. Với Claims, tôi tách tên thuộc tính `PK`, `SK` khỏi giá trị thực của bản ghi. Ví dụ yêu cầu C001 có cặp khóa `CLAIM#C001` và `META`. Với Matches, tôi truy theo `matchId` và ghi lại nơi lấy mã này trên yêu cầu đã được chấp nhận.
 
-**Quyết định kiến trúc ngày 20/11/2026**
+*Đầu ra* — Khóa của ba bảng
 
-| Thành phần | Quyết định |
+#### Thứ Ba · 24/11 · Tách bảng tin và bài của tôi
+
+Tôi ghép loại bài với trạng thái để hình thành `feedPK`. Hai tin nhặt được đồ có thể thuộc hai nhóm khác nhau nếu một tin đã chọn người nhận. Tôi dùng thời điểm tạo theo UTC kèm mã bài làm phần sắp xếp, đồng thời giữ `ownerId` ổn định để chủ bài vẫn thấy cả tin đang mở và tin đã giữ chỗ.
+
+*Đầu ra* — ByFeed và ByOwner
+
+#### Thứ Tư · 25/11 · Giới hạn dữ liệu trên chỉ mục yêu cầu
+
+Tôi dùng `ByReport` để chủ bài tra cứu các yêu cầu đã nhận và `ByClaimant` để người dùng tra yêu cầu mình đã gửi. Với `KEYS_ONLY`, truy vấn trả về khóa để đọc tiếp từ bảng gốc. Tôi mô tả rõ bước kiểm tra quyền trước khi trả thông tin xác minh. Chỉ thay đổi projection chưa đủ để bảo vệ nội dung riêng tư.
+
+*Đầu ra* — ByReport và ByClaimant
+
+#### Thứ Năm · 26/11 · Tạo bộ dữ liệu có thể phát hiện nhầm trạng thái
+
+Tôi dùng hai bài cùng người đăng để tách lỗi ở khóa người dùng khỏi lỗi ở khóa bảng tin. R001 là ví còn mở. R002 là chìa khóa đã dành cho người nhận. C001 của B liên kết với R002, còn M001 ghi lại việc bàn giao đang chờ. Nếu cả hai bài xuất hiện trong nhóm đang mở, tôi kiểm tra giá trị `feedPK` đã lưu trên từng item.
+
+*Đầu ra* — Bộ mẫu bốn item
+
+#### Thứ Sáu · 27/11 · Đối chiếu đường đọc và độ trễ chỉ mục
+
+Tôi lập quy trình kiểm tra khi truy vấn không có dữ liệu. Đầu tiên, tôi đọc item gốc, kiểm tra kiểu dữ liệu và chính tả của cả hai khóa GSI. Kế đến, tôi kiểm tra chỉ mục đang chọn và thử lại sau một khoảng ngắn. Với lần bàn giao, tôi đọc C001 từ bảng Claims để lấy `matchId`, tránh suy ra mã từ thứ tự của bộ mẫu.
+
+*Đầu ra* — Năm truy vấn đối chứng
+
+### Kết quả đạt được tuần 8
+
+- Tôi lập bảng khóa cho từng màn hình và năm truy vấn đối chứng. Hai chỉ mục Reports dùng projection ALL. Hai chỉ mục Claims dùng KEYS_ONLY. Bảng Matches phục vụ tra cứu theo mã đã biết nên chưa cần GSI trong phạm vi này.
+- Khi đổi trạng thái bài, backend cần cập nhật cả giá trị dẫn xuất `feedPK` cùng với `status`. Nếu chỉ đổi trạng thái, dữ liệu có thể vẫn nằm trong nhóm bảng tin cũ. Tôi thêm kiểm tra này vào tiêu chí cho thao tác cập nhật sau này.
+- Tôi dùng R001 và R002 để phân biệt hai lỗi dễ nhầm. Nếu R002 còn xuất hiện trong danh sách đang mở, tôi kiểm tra `status` và `feedPK` ở bảng gốc trước, sau đó mới xem độ trễ cập nhật chỉ mục. Việc R002 vẫn nằm trong danh sách bài của chủ sở hữu là đúng theo thiết kế.
+
+**Cấu trúc bốn chỉ mục**
+
+| Bảng | GSI | Khóa phân vùng | Khóa sắp xếp | Projection |
+| --- | --- | --- | --- | --- |
+| Reports | ByFeed | `feedPK` | `feedSK` | ALL |
+| Reports | ByOwner | `ownerId` | `ownerSK` | ALL |
+| Claims | ByReport | `reportId` | `reportSK` | KEYS_ONLY |
+| Claims | ByClaimant | `claimantId` | `claimantSK` | KEYS_ONLY |
+
+**Năm truy vấn trên bộ dữ liệu mẫu**
+
+| Hạng mục | Kết quả mong đợi |
 | --- | --- |
-| Giao diện và đăng nhập | React trên Amplify Hosting và Cognito User Pool. Tôi thống nhất cách nhận access token và origin cần hỗ trợ với phía giao diện. |
-| Tiếp nhận yêu cầu | API Gateway HTTP API xác thực JWT. Lambda Python kiểm tra nghiệp vụ, quyền đối với bản ghi và dữ liệu đầu vào. |
-| Lưu trữ nghiệp vụ | DynamoDB gồm Reports, Claims, Matches và bốn GSI. Dữ liệu yêu cầu nhận đồ được tách khỏi nội dung bài. |
-| Lưu ảnh và theo dõi lỗi | Ảnh nằm trong S3 riêng tư. DynamoDB giữ key đã xác nhận. CloudWatch ghi thông tin chẩn đoán theo request ID. |
+| Q1 · ByFeed | `feedPK=FOUND#OPEN` trả R001. R002 nằm trong `FOUND#RESERVED`. |
+| Q2 · ByOwner | `ownerId=demo-A` trả cả R001 và R002. |
+| Q3 · ByReport | `reportId=R002` trả khóa `CLAIM#C001` và `META`. |
+| Q4 · ByClaimant | `claimantId=demo-B` phải dẫn tới cùng yêu cầu C001. |
+| Q5 · Matches | `matchId=M001` tương ứng trạng thái `AWAITING_HANDOVER`. |

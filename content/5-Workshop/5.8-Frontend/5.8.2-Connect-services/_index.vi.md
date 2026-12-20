@@ -6,9 +6,9 @@ pre: "<b>5.8.2. </b>"
 ---
 Frontend kết nối với Amazon Cognito để xác thực người dùng, HTTP API để xử lý các chức năng Backend và AI, và WebSocket API để nhận thông báo.
 
-Cấu hình kết nối sử dụng các thông số đã thiết lập tại [mục 5.4 – Amazon Cognito](../../5.4-cognito/) và [mục 5.7 – Amazon API Gateway](../../5.7-api-gateway/), dựa trên các biến môi trường được khai báo trong file `.env.example`.
+Cấu hình kết nối sử dụng các thông số đã thiết lập tại [mục 5.4 - Amazon Cognito](../../5.4-cognito/) và [mục 5.7 - Amazon API Gateway](../../5.7-api-gateway/), dựa trên các biến môi trường được khai báo trong file `.env.example`.
 
-### 1. Environment Variables – Cognito
+### 1. Environment Variables - Cognito
 
 1. Tại thư mục gốc của repository LostLinkProject, sao chép file `.env.example` thành `.env.local`.
 2. Mở file `.env.local`.
@@ -71,4 +71,4 @@ Kiểm thử kết nối Backend, xác thực và thông báo tại mục 5.9.
 
 #### Cấu hình kết nối API trong mã nguồn
 
-![Cấu hình kết nối API của Frontend](/fcj-workshop-quangiaman/static/images/5-Workshop/5.8.2/frontend-api-config.png)
+![Cấu hình kết nối API của Frontend](../../../../images/5-workshop/5.8.2/frontend-api-config.png)
