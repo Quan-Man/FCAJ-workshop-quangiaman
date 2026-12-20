@@ -1,125 +1,104 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-09-29
+weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: " 4.2. "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Bài thu hoạch “AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City”
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+**Tên sự kiện:** AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City.
+
+**Thời gian tham dự:** 08:00 – 17:00, ngày 29/09/2026.
+
+**Địa điểm:** Văn phòng AWS Việt Nam, Bitexco Financial Tower, số 2 Hải Triều, TP. Hồ Chí Minh.
+
+**Đơn vị tổ chức:** Amazon Web Services (AWS), với sự đồng hành của AWS Study Group tại điểm cầu TP. Hồ Chí Minh.
+
+**Vai trò tham gia:** Người tham dự (Attendee).
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+Tôi tham dự **AWS Cloud & AI Day Hanoi 2026** tại điểm cầu TP. Hồ Chí Minh. Trong số các chủ đề của ngày hội, tôi quan tâm nhất đến một câu hỏi gắn với công việc dữ liệu. Khi một doanh nghiệp đã có hàng nghìn tài liệu ở nhiều nơi, làm sao để nhân viên tìm được thông tin còn hiệu lực và biết mình có quyền sử dụng thông tin đó hay không?
+
+Chương trình kết nối các chủ đề về nền tảng dữ liệu, hiện đại hóa hạ tầng, phát triển phần mềm và ứng dụng AI trong doanh nghiệp. Hình thức Watch Party giúp người tham dự tại TP.HCM theo dõi nội dung từ Hà Nội và trao đổi trực tiếp với cộng đồng ở địa phương.
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Ông Hoàng Minh**, Thứ trưởng Bộ Khoa học và Công nghệ, phát biểu tại sự kiện ở Hà Nội về hạ tầng số, năng lực tính toán và việc đưa AI vào thực tiễn tại Việt Nam.
+- **Đội ngũ AWS** phụ trách phiên DVT205 về phát triển phần mềm với Agentic AI.
+- **Anh Nguyễn Hữu Toàn**, Solution Architect tại SoftwareOne, trình bày về cách khai thác tri thức doanh nghiệp bằng Generative AI trong chương trình tại Hà Nội.
+- **Đại diện Katalon và AWS** cùng tham gia phiên AIM201 về những khó khăn khi triển khai AI Agent trong môi trường thực tế.
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Điểm cầu TP.HCM và phiên Builders × AI
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+Nội dung DVT205 đặt AI Agent vào quy trình phát triển phần mềm. Từ góc nhìn người viết backend, tôi tách công việc thành ba bước để đánh giá sự hỗ trợ của AI. Trước tiên cần mô tả đúng yêu cầu, sau đó xem phần thay đổi mà công cụ đề xuất, cuối cùng dùng ca kiểm thử để xác nhận hành vi.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Nền tảng dữ liệu và tri thức doanh nghiệp
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+Phiên ANT202 tập trung vào việc chuẩn bị nền tảng dữ liệu cho AI. Phần trình bày của SoftwareOne đặt ra vấn đề khai thác tài liệu phân tán, dẫn nguồn cho câu trả lời và tuân thủ quyền truy cập. Hai chủ đề này gặp nhau ở một chi tiết dễ bỏ sót. Một tài liệu có thể hoàn toàn chính xác nhưng vẫn không được phép xuất hiện trong câu trả lời cho một người dùng cụ thể.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### Từ bản thử nghiệm đến vận hành
 
-#### Domain-Driven Design (DDD)
-
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
-
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+Phiên AIM201 trong chương trình chung gợi cho tôi cách nhìn khác về chất lượng của một bản thử nghiệm. Giả sử một trợ lý có quyền cập nhật đơn yêu cầu. Nếu dịch vụ đích đã ghi dữ liệu nhưng phản hồi về muộn, trợ lý có thể hiểu rằng thao tác thất bại và gửi lại. Khi đó, câu hỏi quan trọng là hệ thống có nhận biết được hai lần gọi thuộc cùng một thao tác hay không.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
+Tôi rút ra ba tiêu chí để đánh giá dữ liệu trước khi đưa vào một công cụ tìm kiếm hoặc một ứng dụng AI.
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+- **Nguồn gốc.** Từ kết quả hiển thị, người kiểm tra có thể lần lại đúng bản ghi hoặc tài liệu mà hệ thống đã sử dụng không?
+- **Tính cập nhật.** Nếu người dùng vừa thay đổi trạng thái, hệ thống tìm kiếm có còn đưa ra thông tin cũ hay không?
+- **Phạm vi truy cập.** Quyền được đọc một bài đăng công khai có đồng nghĩa với quyền xem mọi tài liệu liên quan đến bài đó không?
 
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+Tôi cũng hiểu rõ hơn cách đặt mục tiêu cho quá trình hiện đại hóa hệ thống. Nếu cần giảm thời gian chờ, tôi phải xác định người dùng chờ ở bước nào. Nếu cần giảm chi phí, tôi phải biết thao tác nào lặp lại nhiều nhất và mỗi lần xử lý đọc bao nhiêu dữ liệu. Hai mục tiêu có thể dẫn đến những quyết định thiết kế khác nhau.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+Phần chia sẻ của **SoftwareOne về khai thác tri thức doanh nghiệp** khiến tôi nhìn lại cách lưu tài liệu cá nhân. Ví dụ, thư mục của một buổi workshop có thể chứa lịch trình công khai, thư xác nhận đăng ký và mã QR dùng để điểm danh. Khi bạn bè hỏi địa điểm tổ chức, tôi chỉ cần gửi lịch trình mới nhất. Nếu chia sẻ cả thư mục có thể vô tình gửi kèm mã điểm danh của mình.
+
+Nếu dùng trợ lý AI để trả lời câu hỏi cho cả nhóm, tôi sẽ chỉ cho phép công cụ tìm trong thư mục chung. Tôi cũng sẽ thử mở các đường dẫn bằng tài khoản của người nhận để kiểm tra xem họ có đọc được tài liệu cần thiết và có nhìn thấy nội dung riêng tư nào hay không.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+#### Theo dõi chương trình từ TP.HCM
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+Hình thức Watch Party cho tôi hai trải nghiệm trong cùng một ngày. Tôi theo dõi các nội dung phát từ Hà Nội, đồng thời có cơ hội trao đổi trực tiếp với những người đang học và làm việc với AWS tại TP.HCM. Phần tôi nhớ rõ nhất là sự thay đổi về quy mô giữa ví dụ doanh nghiệp và đồ án sinh viên. Một doanh nghiệp có thể phải quản lý nhiều kho tài liệu, còn nhóm tôi chỉ có vài bảng. Dù vậy, câu hỏi ai được xem dữ liệu nào vẫn rất cụ thể ở cả hai nơi.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+#### Liên hệ với định hướng Data Engineering
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+Khi xem lại các ghi chú về Enterprise Knowledge Hub, Amazon QuickSight và Kiro, tôi tự hỏi người sử dụng từng công cụ cần dữ liệu ở hình thức nào. Người phân tích cần số liệu có định nghĩa nhất quán. Người tra cứu cần tìm đúng tài liệu còn hiệu lực. Người phát triển phần mềm cần hiểu quy tắc nghiệp vụ trước khi nhờ AI đề xuất mã. Đây là lý do tôi muốn tìm hiểu kỹ hơn cách dữ liệu được sử dụng sau khi rời khỏi pipeline.
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+### Bài học rút ra
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+Khi thiết kế một tính năng mới, tôi muốn viết thêm một ca kiểm thử trong đó người dùng đăng nhập hợp lệ nhưng yêu cầu dữ liệu thuộc về người khác. Với hệ thống có AI, tôi còn muốn kiểm tra cả nguồn trích dẫn lẫn nội dung tóm tắt để chắc chắn rằng câu trả lời không vô tình tiết lộ thông tin riêng tư.
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+### Một số hình ảnh khi tham gia sự kiện
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 1](AWSCLOUD/IMG_confirm.png)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 1](AWSCLOUD/IMG_7933.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 2](AWSCLOUD/IMG_7936.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 3](AWSCLOUD/IMG_7940.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 4](AWSCLOUD/IMG_7941.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 5](AWSCLOUD/IMG_7943.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 6](AWSCLOUD/IMG_7944.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 7](AWSCLOUD/IMG_7945.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 8](AWSCLOUD/IMG_7947.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 9](AWSCLOUD/IMG_7949.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 10(AWSCLOUD/IMG_7950.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 11](AWSCLOUD/IMG_7951.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 – Minh chứng 12](AWSCLOUD/IMG_7952.JPG)
