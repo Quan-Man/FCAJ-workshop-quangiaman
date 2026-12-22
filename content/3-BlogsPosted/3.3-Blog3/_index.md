@@ -50,7 +50,7 @@ Furthermore, Incremental Processing, Spatial Indexing, Selective Enrichment, and
 
 ### Blog Image
 
-![AWS geographical data management blog](/images/3-BlogsPosted/Blog.jpg)
+![AWS geographical data management blog](blog-3.jpg)
 
 ### Blog Link
 

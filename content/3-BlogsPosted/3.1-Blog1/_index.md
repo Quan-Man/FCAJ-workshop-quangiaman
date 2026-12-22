@@ -66,7 +66,7 @@ By now, the million-dollar question is whether you should do everything you can 
 
 So before you spend extra money keeping Lambda ready to go, start with a very down-to-earth question. Who’s waiting for the result, and how long can they afford to wait? If a student is standing at the campus security office trying to pull up a post to check whether a wallet someone just found is theirs, those few hundred milliseconds deserve a closer look. But if the 2 a.m. report still finishes on time, let Lambda take its time opening up shop. The whole school is asleep at that hour. Your project budget deserves a good night’s sleep too.
 
-## References and hands-on guides
+## References
 
 * [The Lambda execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)
 * [Viewing Lambda logs in CloudWatch](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)

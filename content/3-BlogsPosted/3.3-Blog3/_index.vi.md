@@ -50,7 +50,7 @@ Ngoài ra, việc áp dụng Incremental Processing, Spatial Indexing, Selective
 
 ### Hình ảnh bài viết
 
-![Bài viết về quản lý dữ liệu địa lý trên AWS](/images/3-BlogsPosted/Blog.jpg)
+![Bài viết về quản lý dữ liệu địa lý trên AWS](blog-3.jpg)
 
 ### Liên kết bài viết
 

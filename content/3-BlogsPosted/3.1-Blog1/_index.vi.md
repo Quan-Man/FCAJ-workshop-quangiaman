@@ -66,7 +66,7 @@ Một lựa chọn khác là **Lambda SnapStart**. Khi bạn xuất bản một 
 
 Vậy nên, trước khi quyết định chi thêm tiền để Lambda luôn sẵn sàng, hãy bắt đầu bằng một câu hỏi rất đời thường. Ai đang chờ kết quả, và họ có thể chờ bao lâu? Nếu sinh viên đang đứng trước phòng bảo vệ, cần mở ngay bài đăng để đối chiếu chiếc ví vừa tìm được, vài trăm mili giây ấy đáng để xem kỹ. Còn nếu báo cáo chạy lúc hai giờ sáng vẫn hoàn thành đúng hạn, cứ cho Lambda thong thả mở quầy. Giờ đó cả trường còn đang ngủ, ngân sách đồ án cũng xứng đáng được ngủ ngon.
 
-## Tài liệu tham khảo và hướng dẫn thực hành
+## Tài liệu tham khảo
 
 * [Vòng đời môi trường thực thi Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)
 * [Xem log của hàm Lambda trong CloudWatch](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)

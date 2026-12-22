@@ -52,7 +52,7 @@ Kiến trúc đề xuất sử dụng ba dịch vụ AWS chính, tương ứng v
 * Lưu trữ những event đến quá muộn để phục vụ kiểm tra và tái xử lý.
 * Cung cấp dữ liệu cho các hệ thống phân tích, báo cáo và Data Lake.
 
-![AWS Streaming Architecture](/images/3-BlogPosted/aws-flink-streaming-architecture.jpg)
+![AWS Streaming Architecture](blog-2.jpg)
 
 *Hình 1. Kiến trúc xử lý dữ liệu đến không đúng thứ tự với Apache Flink trên AWS.*
 
