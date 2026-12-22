@@ -172,24 +172,24 @@ After configuration, [test the Lambda functions in section 5.9](../5.9-monitorin
 
 #### Create a Lambda function
 
-![Create a Lambda function](../../images/5-workshop/5.5/lambda-create-function.png)
+![Create a Lambda function](../../images/5-Workshop/5.5/lambda-create-function.png)
 
 #### Memory and timeout
 
-![Memory and timeout](../../images/5-workshop/5.5/lambda-general-configuration.png)
+![Memory and timeout](../../images/5-Workshop/5.5/lambda-general-configuration.png)
 
 #### Lambda source code
 
-![Lambda source code](../../images/5-workshop/5.5/lambda-code-source.png)
+![Lambda source code](../../images/5-Workshop/5.5/lambda-code-source.png)
 
 #### Runtime and handler
 
-![Runtime and handler](../../images/5-workshop/5.5/lambda-runtime-handler.png)
+![Runtime and handler](../../images/5-Workshop/5.5/lambda-runtime-handler.png)
 
 #### Environment variables
 
-![Environment variables](../../images/5-workshop/5.5/lambda-environment-variables.png)
+![Environment variables](../../images/5-Workshop/5.5/lambda-environment-variables.png)
 
 #### LostLink Lambda functions
 
-![LostLink Lambda functions](../../images/5-workshop/5.5/lambda-functions-list.png)
+![LostLink Lambda functions](../../images/5-Workshop/5.5/lambda-functions-list.png)

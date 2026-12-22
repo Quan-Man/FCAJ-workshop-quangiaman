@@ -85,18 +85,28 @@ For each new feature, I want a test in which a legitimately signed-in user reque
 
 ### Some Event Photos
 
-![AWS Cloud & AI Day Hanoi 2026 - Evidence 1](../../images/report/image12.png)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 1](AWSCLOUD/IMG_confirm.png)
 
-![AWS Cloud & AI Day Hanoi 2026 - Evidence 2](../../images/report/image13.png)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 1](AWSCLOUD/IMG_7933.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 - Evidence 3](../../images/report/29_09_2026.jpg)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 2](AWSCLOUD/IMG_7936.JPG)
 
-*AWS Cloud & AI Day Hanoi 2026 at the Ho Chi Minh City watch party.*
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 3](AWSCLOUD/IMG_7940.JPG)
 
-### References
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 4](AWSCLOUD/IMG_7941.JPG)
 
-- [AWS - Hanoi event overview](https://aws.amazon.com/events/cloud-day-hanoi/)
-- [AWS - Agenda and HCMC Watch Party session DVT205](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
-- [AWS Builder Center - Ho Chi Minh City watch party announcement](https://builder.aws.com/post/3JPC5pe2ZdvsCp134Z1ntLhF3fp_p/aws-cloud-and-ai-day-vietnam-2026-watch-party-in-ho-chi-minh-city-sep-29)
-- [Vietnam Ministry of Science and Technology - Remarks by Deputy Minister Hoàng Minh](https://mst.gov.vn/ai-viet-nam-tu-mo-rong-ha-tang-den-bai-toan-bien-cong-nghe-thanh-gia-tri-19726093007364899.htm)
-- [SoftwareOne Vietnam - Recap of Nguyễn Hữu Toàn’s talk](https://vn.linkedin.com/posts/softwareone-vietnam_softwareone-aws-awscloudaiday-activity-7511018338488078336-eg8G)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 5](AWSCLOUD/IMG_7943.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 6](AWSCLOUD/IMG_7944.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 7](AWSCLOUD/IMG_7945.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 8](AWSCLOUD/IMG_7947.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 9](AWSCLOUD/IMG_7949.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 10(AWSCLOUD/IMG_7950.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 11](AWSCLOUD/IMG_7951.JPG)
+
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 12](AWSCLOUD/IMG_7952.JPG)

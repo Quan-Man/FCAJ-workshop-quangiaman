@@ -172,24 +172,24 @@ Sau khi hoàn thành cấu hình, [kiểm thử Lambda Functions tại mục 5.9
 
 #### Cấu hình tạo Lambda Function
 
-![Cấu hình tạo Lambda Function](../../../images/5-workshop/5.5/lambda-create-function.png)
+![Cấu hình tạo Lambda Function](../../../images/5-Workshop/5.5/lambda-create-function.png)
 
 #### Cấu hình Memory và Timeout
 
-![Cấu hình Memory và Timeout](../../../images/5-workshop/5.5/lambda-general-configuration.png)
+![Cấu hình Memory và Timeout](../../../images/5-Workshop/5.5/lambda-general-configuration.png)
 
 #### Mã nguồn Lambda
 
-![Mã nguồn Lambda](../../../images/5-workshop/5.5/lambda-code-source.png)
+![Mã nguồn Lambda](../../../images/5-Workshop/5.5/lambda-code-source.png)
 
 #### Cấu hình Runtime và Handler
 
-![Cấu hình Runtime và Handler](../../../images/5-workshop/5.5/lambda-runtime-handler.png)
+![Cấu hình Runtime và Handler](../../../images/5-Workshop/5.5/lambda-runtime-handler.png)
 
 #### Cấu hình Environment Variables
 
-![Cấu hình Environment Variables](../../../images/5-workshop/5.5/lambda-environment-variables.png)
+![Cấu hình Environment Variables](../../../images/5-Workshop/5.5/lambda-environment-variables.png)
 
 #### Kết quả triển khai Lambda Functions
 
-![Danh sách Lambda Functions của LostLink](../../../images/5-workshop/5.5/lambda-functions-list.png)
+![Danh sách Lambda Functions của LostLink](../../../images/5-Workshop/5.5/lambda-functions-list.png)

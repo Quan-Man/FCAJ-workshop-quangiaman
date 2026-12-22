@@ -83,19 +83,4 @@ The habit I want to keep is taking responsibility through the last step. For eac
 
 ### Some Event Photos
 
-![Fireside Chat with Dr. Werner Vogels – Evidence 1](../../images/report/image14.png)
-
-*Figure 1. Fireside chat with Dr. Werner Vogels, CTO of Amazon.*
-
-![Fireside Chat with Dr. Werner Vogels – Evidence 2](../../images/report/image15.png)
-
-*Figure 2. Dr. Werner Vogels discusses AI and the future of software engineering.*
-
-![Fireside Chat with Dr. Werner Vogels – Evidence 3](../../images/report/image16.png)
-
-![Fireside Chat with Dr. Werner Vogels – Evidence 4](../../images/report/02_10.jpg)
-
-### References
-
-- [Luma – Fireside chat overview and featured guest](https://luma.com/j4y481jz)
-- [AWS Builder Center – A participant’s recap](https://builder.aws.com/content/3KBSLeKsdkk6uMUPq7d9Xxa5jbS/the-invariable-lessons-of-tech-and-humanity-key-takeaways-from-amazon-cto-werner-vogels)
+![Ảnhh Minh chứng 1](fireside.jpg)

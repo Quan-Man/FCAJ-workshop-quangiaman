@@ -41,6 +41,6 @@ Tài khoản AWS triển khai LostLink sử dụng IAM Role `AccountFullAccessRo
 | Phương thức truy cập | Assume Role |
 | Max Session Duration | 12 giờ |
 
-![IAM Role Permissions](../../../../images/5-workshop/5.1.4/evidence-02.png)
+![IAM Role Permissions](../../../../images/5-Workshop/5.1.4/evidence-02.png)
 
 Tài khoản triển khai và [Execution Role của Lambda](../../5.3-iam/) có phạm vi quyền riêng. LostLink dùng hai nhóm Amazon Cognito `Admin` và `User` để phân quyền người dùng ứng dụng.

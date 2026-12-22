@@ -106,16 +106,16 @@ Tất cả Role trong nhóm dùng `AWSLambdaBasicExecutionRole`.
 
 #### Cấu hình IAM Execution Role
 
-![Tạo IAM Execution Role](../../../images/5-workshop/5.3/iam-create-role.png)
+![Tạo IAM Execution Role](../../../images/5-Workshop/5.3/iam-create-role.png)
 
 #### Cấu hình Inline Policy
 
-![Cấu hình Inline Policy](../../../images/5-workshop/5.3/iam-inline-policy-json.png)
+![Cấu hình Inline Policy](../../../images/5-Workshop/5.3/iam-inline-policy-json.png)
 
 #### Kiểm tra quyền của Execution Role
 
-![IAM Role Permissions](../../../images/5-workshop/5.3/iam-role-permissions.png)
+![IAM Role Permissions](../../../images/5-Workshop/5.3/iam-role-permissions.png)
 
 #### Kết quả triển khai
 
-![Danh sách IAM Roles của LostLink](../../../images/5-workshop/5.3/iam-roles-list.png)
+![Danh sách IAM Roles của LostLink](../../../images/5-Workshop/5.3/iam-roles-list.png)

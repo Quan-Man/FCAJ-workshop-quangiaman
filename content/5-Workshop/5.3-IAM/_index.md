@@ -108,16 +108,16 @@ Check the trust policy and each inline policy document in IAM, including `Action
 
 #### Selecting Lambda when creating an execution role
 
-![Selecting Lambda when creating an execution role](../../images/5-workshop/5.3/iam-create-role.png)
+![Selecting Lambda when creating an execution role](../../images/5-Workshop/5.3/iam-create-role.png)
 
 #### Inline policy JSON with sensitive values redacted
 
-![Inline policy JSON with sensitive values redacted](../../images/5-workshop/5.3/iam-inline-policy-json.png)
+![Inline policy JSON with sensitive values redacted](../../images/5-Workshop/5.3/iam-inline-policy-json.png)
 
 #### Permissions attached to the execution role
 
-![Permissions attached to the execution role](../../images/5-workshop/5.3/iam-role-permissions.png)
+![Permissions attached to the execution role](../../images/5-Workshop/5.3/iam-role-permissions.png)
 
 #### LostLink IAM execution roles
 
-![LostLink IAM execution roles](../../images/5-workshop/5.3/iam-roles-list.png)
+![LostLink IAM execution roles](../../images/5-Workshop/5.3/iam-roles-list.png)

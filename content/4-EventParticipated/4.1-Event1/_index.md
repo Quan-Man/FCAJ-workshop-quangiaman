@@ -80,13 +80,9 @@ I came away wanting to build a set of evaluation questions while preparing the d
 
 ### Some Event Photos
 
-![Buildrathon Kickoff - Evidence 1](../../images/report/image10.png)
+![Buildrathon Kickoff - Evidence 1](26-9-event.jpg)
 
-![Buildrathon Kickoff - Evidence 2](../../images/report/image11.jpg)
+![Buildrathon Kickoff - Evidence 2](26-9-event-2.jpg)
 
-![Buildrathon Kickoff - Evidence 3](../../images/report/26_9_2026.jpg)
+![Buildrathon Kickoff - Evidence 3](26-9-event-3.jpg)   
 
-### References
-
-- [Luma - Kickoff agenda and AI Agent Challenge](https://luma.com/8fe9vvps)
-- [AllAI Events - Date, time and location](https://allai.events/event/buildrathon-kickoff-code-the-future-with-cmc-global)
