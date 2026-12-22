@@ -97,7 +97,7 @@ Khi thiết kế một tính năng mới, tôi muốn viết thêm một ca ki�
 
 ![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 9](AWSCLOUD/IMG_7949.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 10(AWSCLOUD/IMG_7950.JPG)
+![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 10](AWSCLOUD/IMG_7950.JPG)
 
 ![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 11](AWSCLOUD/IMG_7951.JPG)
 

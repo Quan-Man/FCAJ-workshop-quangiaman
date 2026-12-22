@@ -6,83 +6,68 @@ chapter: false
 pre: " 4.1. "
 ---
 
-# Summary Report “Buildrathon Kickoff: Code the Future with CMC Global”
+# Event Report – Buildrathon Kickoff: Code the Future with CMC Global
 
-**Event name:** Buildrathon Kickoff: Code the Future with CMC Global - Advancing Your Career in the Cloud and Generative AI Era.
+**Event:** Buildrathon Kickoff: Code the Future with CMC Global – Advancing Your Career in the Age of Cloud and Generative AI
 
-**Attendance:** 09:00 - 12:00, 26 September 2026.
+**Date and time:** 26 September 2026, 09:00–12:00
 
-**Venue:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City.
+**Venue:** 26th floor, Bitexco Financial Tower, Ho Chi Minh City
 
-**Organizer:** AWS Study Group - FCAJ, in partnership with CMC Global.
+**Organizers:** AWS Study Group – FCAJ, in partnership with CMC Global
 
-**Role:** Attendee.
+**My role:** Attendee
 
 ### Event Objectives
 
-Suppose an AI assistant confidently tells me someone found my wallet in the library. How much should I trust it? After the Buildrathon kickoff, the first thing I would want to see is the report the assistant used as evidence. That question sums up what I took away about the relationship between data, retrieval and answer quality.
+Suppose an AI assistant tells me with complete confidence that someone found my wallet in the library. How much should I trust that answer? After the Buildrathon kickoff, the first thing I would want to see is the post the assistant used as evidence. That example helped me remember how the quality of an answer depends on both the underlying data and the system’s ability to retrieve it.
 
-The kickoff introduced the Buildrathon challenge, its objectives and the judging criteria. It also explored how teams build AI applications on AWS. The networking activity, career panel and short challenge gave students a chance to consider the same problem from the perspectives of learners, product developers and users.
+The kickoff introduced the Buildrathon challenge, its goals and the judging criteria. It also gave participants a chance to explore how to build AI applications on AWS. Through networking, a career panel and a short challenge, students could approach the same problem as learners, as product developers and as users.
 
 ### Speakers
 
-My event notes identify the following speakers and program representatives.
+According to my notes, the following speakers and representatives contributed to the event.
 
-- **Thiện Lữ** - Program Manager, FCAJ.
-- **Trường Bùi** - Tech Lead, CMC Global.
-- **Phong Phạm** - Program Manager, FCAJ.
+- **Thiện Lữ** – Program Manager, FCAJ
+- **Trường Bùi** – Tech Lead, CMC Global
+- **Phong Phạm** – Program Manager, FCAJ
 
-### Key Highlights
+### Event Highlights
 
-#### Turning a challenge brief into a testable idea
+#### Career Panel and Q&A
 
-The Luma agenda scheduled the challenge briefing and judging criteria for 09:00. An icebreaker followed at 09:30, ahead of the 09:45 career panel. That sequence suggested a practical way to start a team project. Each person can explain how they understand the problem and what they can contribute before the group starts writing code.
+The *Building a Career in Cloud & AI* session explored what employers look for and the career opportunities available in cloud computing and AI. I was particularly interested in how to demonstrate my skills through a project. As someone pursuing data engineering, I want to be able to explain where the data comes from, how it moves through each processing step and how users can verify the results.
 
-#### Career panel and Q&A
+### What I Learned
 
-The *Building a Career in Cloud & AI* panel covered industry needs and career paths in cloud computing and AI. The Q&A followed at 10:30. I was particularly interested in how a project can demonstrate a candidate’s skills. As an aspiring data engineer, I want to explain where the data came from, how it was processed and how a user could check the results.
+I learned how to trace an incorrect answer back to its source. If the relevant post is missing from the dataset, I need to check how the system collects data. If the post is there but never appears in the search results, I need to review how the system represents and queries the data. If the system retrieves the right post but gives the wrong location, I would compare the model’s input with the answer it generated.
 
-#### The AI Agent Challenge
+Working through those possibilities clarified the role of a data engineer for me. A missing timestamp, a duplicate entry or an outdated record can all lead to an answer that sounds plausible but is no longer useful. I would like each result to include the ID of its source record so I can check the original whenever necessary.
 
-The 10:45-11:15 hands-on session covered prompting, knowledge bases, retrieval-augmented generation (RAG) and AI agents. I used the wallet example to distinguish their roles. A knowledge base supplies the source material, retrieval finds relevant reports and the prompt guides the model in summarizing and citing them. If an agent can call a tool to check a report’s current status, the tool’s permissions also become a design decision.
+### Practical Applications
 
-### Key Takeaways
+After the **AI Agent Challenge**, I wanted to try using an assistant to check my schedule before leaving home. If I ask, “Where does my lab section meet this afternoon?”, the most helpful answer would give me the room number and a link to the lecturer’s announcement. I could then check whether the room change applies to one session or the entire semester.
 
-I learned to trace a wrong answer through the pipeline. If the right report never entered the dataset, I need to inspect ingestion. If the report exists but never appears in search results, I need to examine how it is represented and retrieved. If the system finds the right report but gives the wrong location, I can compare the model’s input with its answer.
+The assistant could find the latest announcement, compare it with my calendar and suggest an update. If the announcement names the course but leaves out the lab section, I would want the assistant to ask me for clarification before editing my calendar. That is where the difference between a tool that answers questions and an agent that acts on my behalf becomes clear to me.
 
-This gave me a clearer sense of the data engineer’s role. A missing timestamp, a duplicate or an outdated record can produce an answer that sounds plausible but is no longer useful. I want each result to retain a source identifier so I can trace it back to the underlying record.
+### My Experience at the Event
 
-### Applying to Work
+#### Learning from Speakers and Mentors
 
-While working on the **LostLink** backend and database, I applied this reasoning to report creation. I distinguished the time of the incident from the time the report was posted. A wallet might be found on Monday morning but only reported on Tuesday afternoon. Those timestamps serve different purposes when people search for an item or browse recent posts.
+What I enjoyed most about the career discussion was the chance to connect terms I had recently learned with the work people do in practice.
 
-For a future natural-language search feature, I would start with these three tests.
+#### Technical Insights and Networking
 
-| Scenario | Expected result |
-| --- | --- |
-| One relevant open report | Show a short description with a link to the original report. |
-| Two wallets with similar descriptions | Offer both possibilities and ask for a time or location. |
-| No report provides enough evidence | Explain that no suitable match was found and avoid guessing ownership. |
-
-### Event Experience
-
-#### Learning from speakers and mentors
-
-I liked being able to connect new terminology to everyday work during the career discussion. On the same AI application, a data engineer has to consider source reliability, a backend developer has to control service calls and a frontend developer has to help users understand why a result was suggested.
-
-#### Technical experience and networking
-
-The icebreaker and short challenge made me think about scoping a problem under time pressure. Given half an hour to demonstrate an idea, I would choose one question, a handful of records and a case in which the system has to acknowledge missing information. That would let me explain exactly what I was testing to another participant.
+I found it helpful to consider how different members of a team approach the same AI application. The data engineer needs to assess the reliability of the sources, the backend developer needs to control how the application calls services, and the frontend developer needs to help users understand why the system recommended a particular result.
 
 ### Lessons Learned
 
-I came away wanting to build a set of evaluation questions while preparing the data. After a retrieval or prompt change, I could rerun those questions and see which answers improved, which became worse and which sources were used. For me, that is the first step toward making an AI demonstration measurable.
+I want to start writing test questions as soon as I begin preparing a dataset. Whenever I change the retrieval method or revise a prompt, I can run the same questions again to see which answers improved, which got worse and which sources the system used. For me, that is the first step toward turning an AI demo into a feature I can evaluate consistently.
 
-### Some Event Photos
+### Event Photos
 
-![Buildrathon Kickoff - Evidence 1](26-9-event.jpg)
+![Buildrathon Kickoff – Photo 1](26-9-event.jpg)
 
-![Buildrathon Kickoff - Evidence 2](26-9-event-2.jpg)
+![Buildrathon Kickoff – Photo 2](26-9-event-2.jpg)
 
-![Buildrathon Kickoff - Evidence 3](26-9-event-3.jpg)   
-
+![Buildrathon Kickoff – Photo 3](26-9-event-3.jpg)

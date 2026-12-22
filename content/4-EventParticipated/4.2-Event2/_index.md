@@ -6,107 +6,99 @@ chapter: false
 pre: " 4.2. "
 ---
 
-# Summary Report “AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City”
+# Event Report – AWS Cloud & AI Day Hanoi 2026 – Ho Chi Minh City Watch Party
 
-**Event name:** AWS Cloud & AI Day Hanoi 2026 - Watch Party Ho Chi Minh City.
+**Event:** AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City
 
-**Attendance:** 08:00 - 17:00, 29 September 2026.
+**Date and time:** 29 September 2026, 08:00–17:00
 
-**Venue:** AWS Vietnam Office, Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City.
+**Venue:** AWS Vietnam Office, Bitexco Financial Tower, 2 Hải Triều Street, Ho Chi Minh City
 
-**Organizer:** Amazon Web Services (AWS), with support from AWS Study Group at the Ho Chi Minh City watch party.
+**Organizer:** Amazon Web Services (AWS), with support from AWS Study Group at the Ho Chi Minh City watch party
 
-**Role:** Attendee.
+**My role:** Attendee
 
 ### Event Objectives
 
-I attended **AWS Cloud & AI Day Hanoi 2026** at the Ho Chi Minh City watch party. Of all the topics on the program, one question stood out to me as a data engineering student. When a company has thousands of documents scattered across different systems, how can employees find information that is current and know whether they are allowed to use it?
+I attended **AWS Cloud & AI Day Hanoi 2026** at the Ho Chi Minh City watch party. Of all the topics on the program, one question stood out because of my interest in data engineering. When a company has thousands of documents scattered across different systems, how can employees find information that is still current and know whether they have permission to use it?
 
-The program brought together data platforms, infrastructure modernization, software development and enterprise AI. The watch party gave attendees in Ho Chi Minh City a way to follow sessions from Hanoi and discuss them with the local community.
+The event brought together discussions on data foundations, infrastructure modernization, software development and enterprise AI. The watch party gave participants in Ho Chi Minh City a chance to follow the sessions broadcast from Hanoi and talk to members of the local AWS community in person.
 
 ### Speakers
 
-The following selection distinguishes speakers and sessions in the wider Hanoi program from the content specifically listed for the Ho Chi Minh City watch party.
+- **Hoàng Minh**, Deputy Minister of Science and Technology, spoke in Hanoi about digital infrastructure, computing capacity and the practical adoption of AI in Vietnam.
+- **The AWS team** led session DVT205 on software development with agentic AI.
+- **Nguyễn Hữu Toàn**, Solution Architect at SoftwareOne, spoke in Hanoi about how employees can use generative AI to tap into their organization’s knowledge.
+- **Representatives from Katalon and AWS** took part in session AIM201 on the challenges of deploying AI agents in production.
 
-- **Hoàng Minh**, Deputy Minister of Science and Technology, spoke in Hanoi about digital infrastructure, computing capacity and putting AI to practical use in Vietnam.
-- **The AWS team** presented DVT205 on building software with agentic AI. The official agenda identifies it as a session for the HCMC Watch Party.
-- **Nguyễn Hữu Toàn**, Solution Architect at SoftwareOne, presented a Hanoi session on using generative AI to put enterprise knowledge to work.
-- **Katalon and AWS representatives** led AIM201 on the challenges of deploying AI agents in practice.
+### Event Highlights
 
-### Key Highlights
+#### The Ho Chi Minh City Watch Party and the Builders × AI Session
 
-#### The Ho Chi Minh City watch party and Builders × AI
+Session DVT205 explored how AI agents fit into the software development process. As a backend developer, I broke the work into three steps to assess where AI could help. First, I need to describe the requirement accurately. Next, I review the changes the tool proposes. Finally, I run tests to confirm that the code behaves as intended.
 
-At 11:00, the agenda listed a dedicated session code for the Ho Chi Minh City audience. DVT205 placed AI agents in the software development process. From a backend perspective, I broke the work into three steps to assess AI assistance. Specify the requirement, review the proposed change and verify its behavior with tests.
+#### Data Foundations and Enterprise Knowledge
 
-#### Data foundations and enterprise knowledge
+Session ANT202 focused on preparing data infrastructure for AI. SoftwareOne’s presentation explored how to retrieve information from documents stored in different systems, cite sources in answers and respect access permissions. Both topics raised a point that is easy to overlook. A document can be entirely accurate and still contain information that a particular user has no right to see.
 
-I explored two further topics from the Hanoi program. ANT202 focused on preparing a data foundation for AI. SoftwareOne’s session addressed fragmented documents, source attribution and access controls. Together they raised a point that is easy to overlook. A document can be entirely accurate and still be inappropriate to include in an answer for a particular user.
+#### From Prototype to Production
 
-#### From prototype to production
+Session AIM201 made me rethink how I judge the quality of a prototype. Suppose an assistant has permission to update a service request. The receiving service saves the change, but its response arrives late. The assistant might assume the update failed and submit it again. Can the system recognize that both calls represent the same operation?
 
-AIM201 in the main program gave me another way to assess a prototype. Imagine an assistant authorized to update a request. If the destination saves the change but the response arrives late, the assistant might assume the operation failed and try again. The important question is whether the system recognizes both calls as attempts to perform the same operation.
+### What I Learned
 
-### Key Takeaways
+I came away with three questions to ask before making data available to a search engine or an AI application.
 
-I came away with three checks to perform before making data available to a search tool or AI application.
+- **Source.** Can someone reviewing a result trace it back to the exact record or document the system used?
+- **Freshness.** If a user has just updated a status, will the search results still show the old one?
+- **Access permissions.** Does permission to read a public post also grant access to every document associated with it?
 
-- **Provenance.** Can a reviewer trace the displayed result to the exact record or document the system used?
-- **Freshness.** If a user has just changed a status, could the search service still return an outdated result?
-- **Access boundaries.** Does permission to read a public report also give the reader access to every related document?
+I also gained a clearer sense of how to set goals for system modernization. To reduce waiting time, I need to find out where users are waiting. To reduce costs, I need to identify the most frequent operations and how much data each one reads. Those goals can lead to different design decisions.
 
-I also learned to define what a modernization effort should achieve. To reduce waiting time, I need to locate the step where users wait. To reduce cost, I need to identify the most frequent operation and how much data each execution reads. Those goals can lead to different design choices.
+### Practical Applications
 
-### Applying to Work
+**SoftwareOne’s presentation on enterprise knowledge** prompted me to reconsider how I organize my personal files. For example, a workshop folder might contain a public schedule, a registration confirmation and my personal check-in QR code. When friends ask where the event is taking place, they only need the latest schedule. Sharing the entire folder could accidentally expose my check-in code.
 
-In **LostLink**, I used the example of a found wallet and a subsequent ownership claim to separate data by purpose.
+If I used an AI assistant to answer questions for the group, I would restrict its search to the shared folder. I would also test the links from a recipient’s perspective to confirm that the necessary documents are accessible and that private information stays out of view.
 
-| User need | Required data | Design or proposed check |
-| --- | --- | --- |
-| Browse found items | Report type, status and creation time | Query `ByFeed` with `FOUND#OPEN` and check whether a reserved report still appears. |
-| Review incoming claims | Report ID and claim keys | Look up `ByReport` and check authorization before returning verification details. |
-| Review my submissions | Verified identity and claim identifiers | Query `ByClaimant` for the signed-in user and check isolation with a second account. |
+### My Experience at the Event
 
-I chose `KEYS_ONLY` for the two indexes on `Claims` to limit duplication of verification details. The API still needs to authorize each detail request. If we add a lost-item assistant later, I would restrict retrieval to fields the user may see and link back to the original report so they can confirm its latest status.
+#### Following the Program from Ho Chi Minh City
 
-### Event Experience
+I enjoyed being able to follow the sessions broadcast from Hanoi and meet people in Ho Chi Minh City who were learning about AWS or already using it at work. What stayed with me most was the difference in scale between the enterprise examples and our student project. A company might manage multiple document repositories, while my team works with only a few tables. Both teams still have to decide exactly who can see which data.
 
-#### Following the program from Ho Chi Minh City
+#### Connecting the Event to My Interest in Data Engineering
 
-The watch party gave me two experiences in one day. I could follow material broadcast from Hanoi and speak with people studying and working with AWS in Ho Chi Minh City. What stayed with me was the difference in scale between the enterprise examples and our student project. A company might manage many document repositories, while we had a handful of tables. Both still needed a precise answer to who could see which data.
-
-#### Connecting the event to data engineering
-
-Revisiting my notes on Enterprise Knowledge Hub, Amazon QuickSight and Kiro, I asked what form of data each user needed. An analyst needs consistently defined metrics. Someone searching for guidance needs the current document. A developer needs the business rules before asking AI to suggest code. This is why I want to study what happens to data after it leaves a pipeline.
+As I reviewed my notes on Enterprise Knowledge Hub, Amazon QuickSight and Kiro, I wondered what form the data should take for the people using each tool. Analysts need metrics with consistent definitions. Someone looking up information needs the right document and the current version. Developers need to understand the business rules before asking AI to suggest code. That is why I want to learn more about how people use data after it leaves the pipeline.
 
 ### Lessons Learned
 
-For each new feature, I want a test in which a legitimately signed-in user requests someone else’s private data. For an AI system, I would inspect both the citations and the summary to check whether the answer inadvertently discloses private information.
+When designing a new feature, I want to include a test in which a user signs in successfully but requests someone else’s data. For an AI application, I would also inspect both the cited sources and the generated summary to make sure the answer does not inadvertently disclose private information.
 
-### Some Event Photos
+### Event Photos
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 1](AWSCLOUD/IMG_confirm.png)
+![AWS Cloud & AI Day Hanoi 2026 – Registration confirmation](AWSCLOUD/IMG_confirm.png)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 1](AWSCLOUD/IMG_7933.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 1](AWSCLOUD/IMG_7933.JPG)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 2](AWSCLOUD/IMG_7936.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 2](AWSCLOUD/IMG_7936.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 3](AWSCLOUD/IMG_7940.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 3](AWSCLOUD/IMG_7940.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 4](AWSCLOUD/IMG_7941.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 4](AWSCLOUD/IMG_7941.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 5](AWSCLOUD/IMG_7943.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 5](AWSCLOUD/IMG_7943.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 6](AWSCLOUD/IMG_7944.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 6](AWSCLOUD/IMG_7944.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 7](AWSCLOUD/IMG_7945.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 7](AWSCLOUD/IMG_7945.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 8](AWSCLOUD/IMG_7947.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 8](AWSCLOUD/IMG_7947.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 9](AWSCLOUD/IMG_7949.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 9](AWSCLOUD/IMG_7949.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 10(AWSCLOUD/IMG_7950.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 10](AWSCLOUD/IMG_7950.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 11](AWSCLOUD/IMG_7951.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 11](AWSCLOUD/IMG_7951.jpg)
 
-![AWS Cloud & AI Day Hanoi 2026 - Minh chứng 12](AWSCLOUD/IMG_7952.JPG)
+![AWS Cloud & AI Day Hanoi 2026 – Photo 12](AWSCLOUD/IMG_7952.jpg)
