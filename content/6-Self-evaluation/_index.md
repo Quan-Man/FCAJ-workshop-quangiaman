@@ -1,9 +1,9 @@
 ---
-title: "Self-Evaluation"
+title: "Self-Assessment"
 date: 2024-01-01
 weight: 6
 chapter: false
-pre: " 6. "
+pre: " <b> 6. </b> "
 ---
 
 During my internship at **Amazon Web Services Vietnam Company Limited** from **1 October 2026** to **1 January 2027**, I had the opportunity to develop my skills and apply what I had learned at university in a professional setting.
@@ -12,24 +12,24 @@ I spent the first seven weeks studying AWS independently. In the eighth week, I 
 
 Throughout the internship, I made a consistent effort to complete my assignments to a high standard, follow workplace policies and communicate regularly with my colleagues so we could work more effectively together.
 
-To assess my performance as objectively as possible, I rated myself against the following criteria.
+To objectively reflect on my internship period, I would like to evaluate myself based on the following criteria:
 
-| No. | Criterion | Description | Good | Fairly Good | Average |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **Technical knowledge and skills** | Understanding my field, applying knowledge in practice, using relevant tools and producing quality work | ✅ | ☐ | ☐ |
-| 2 | **Ability to learn** | Understanding new concepts and picking up new skills quickly | ☐ | ✅ | ☐ |
-| 3 | **Initiative** | Researching topics independently and taking on tasks without waiting for instructions | ✅ | ☐ | ☐ |
-| 4 | **Accountability** | Meeting deadlines while maintaining the quality of my work | ✅ | ☐ | ☐ |
-| 5 | **Discipline** | Observing working hours, following workplace rules and adhering to established procedures | ✅ | ☐ | ☐ |
-| 6 | **Commitment to improvement** | Welcoming feedback and using it to improve my performance | ✅ | ☐ | ☐ |
-| 7 | **Communication** | Presenting ideas clearly and providing clear progress updates | ☐ | ✅ | ☐ |
-| 8 | **Teamwork** | Working effectively with colleagues and contributing to team activities | ✅ | ☐ | ☐ |
-| 9 | **Professional conduct** | Showing respect for colleagues, partners and the workplace | ✅ | ☐ | ☐ |
-| 10 | **Problem-solving** | Identifying problems, proposing solutions and thinking creatively | ☐ | ✅ | ☐ |
-| 11 | **Contribution to the project and organization** | Delivering results, suggesting improvements and earning recognition from the team | ✅ | ☐ | ☐ |
-| 12 | **Overall performance** | Assessing my performance across the entire internship | ✅ | ☐ | ☐ |
+| No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
+| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ✅    | ☐    | ☐       |
+| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ☐    | ✅    | ☐       |
+| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ✅    | ☐    | ☐       |
+| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ✅    | ☐    | ☐       |
+| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ✅    | ☐    | ☐       |
+| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ✅    | ☐    | ☐       |
+| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐    | ✅    | ☐       |
+| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ✅    | ☐    | ☐       |
+| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅    | ☐    | ☐       |
+| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ☐    | ✅    | ☐       |
+| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅    | ☐    | ☐       |
+| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅    | ☐    | ☐       |
 
-### Areas for Improvement
+### Needs Improvement
 
-- Develop a more systematic approach to analyzing and solving problems.
-- Communicate more effectively in everyday conversations and at work, and learn to adapt my responses to different situations.
+* Improve problem-solving thinking  
+* Enhance communication skills in both daily interactions and professional contexts, including handling situations effectively

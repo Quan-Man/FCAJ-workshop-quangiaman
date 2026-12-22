@@ -1,55 +1,58 @@
 ---
-title: "Feedback and Suggestions"
+title: "Sharing and Feedback"
 date: 2024-01-01
 weight: 7
 chapter: false
-pre: " 7. "
+pre: " <b> 7. </b> "
 ---
 
-### Overall Assessment
+### Overall Evaluation
 
-**1. Work environment**  
-The work environment was welcoming and open. Members of the FCAJ team were always willing to help when I ran into difficulties, even outside regular working hours. The workspace was tidy and comfortable, which helped me concentrate. I think a few more informal gatherings or team activities would give everyone a chance to get to know one another better.
+**1. Working Environment**  
+The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
 
-**2. Support from my mentor and the administrative team**  
-My mentor gave me detailed guidance, explained concepts clearly whenever I was unsure and encouraged me to ask questions. The administrative team helped me with paperwork and made sure I had the materials I needed. I especially appreciated that my mentor gave me time to try different approaches and work through problems on my own before offering a solution.
+**2. Support from Mentor / Team Admin**  
+The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
 
-**3. Relevance to my field of study**  
-My assignments drew on what I had learned at university and introduced me to areas I had never explored. This helped me strengthen my foundational knowledge and develop practical skills.
+**3. Relevance of Work to Academic Major**  
+The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
 
-**4. Opportunities to learn and develop skills**  
-During the internship, I learned to use project management tools, work more effectively in a team and communicate professionally in the workplace. My mentor also shared experiences from the field that helped me think more clearly about my career path.
+**4. Learning & Skill Development Opportunities**  
+During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
 
-**5. Workplace culture and team spirit**  
-People treated one another with respect and took their work seriously while keeping the atmosphere friendly. When a project had a tight deadline, colleagues helped one another regardless of their roles. As an intern, I felt like a valued member of the team.
+**5. Company Culture & Team Spirit**  
+The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
 
-**6. Intern policies and benefits**  
-The company provided an internship allowance and offered flexible working hours when needed. I particularly valued the opportunity to attend internal training sessions.
+**6. Internship Policies / Benefits**  
+The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+
+---
 
 ### Additional Questions
-
-- What did you find **most rewarding** about your internship?
+- What did you find **most satisfying** during your internship?  
 
 What I valued most was working in a professional environment where I felt comfortable asking questions and could count on support. My mentor’s guidance was clear and well structured, and I had plenty of opportunities to solve problems independently. This helped me improve both my technical skills and my professional habits.
 
-- What do you think the company **could improve** for future interns?
+- What do you think the company **should improve** for future interns?  
 
-I have no further suggestions.
+I have no additional comments.
 
-- **Would you recommend this internship to your friends?** Why?
+- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
 
 Yes, I would gladly recommend the program. It combines technical training with hands-on experience in a supportive workplace. Mentors take the time to guide interns, and the assignments give students meaningful opportunities to develop their skills.
 
-### Suggestions and Future Plans
+---
 
-- Do you have any suggestions for improving the internship experience?
-
-I have no further suggestions.
-
-- Would you like to continue with this program in the future?
+### Suggestions & Expectations
+- Do you have any suggestions to improve the internship experience?  
 
 I have no additional comments.
 
-- Is there anything else you would like to share?
+- Would you like to continue this program in the future?  
 
 I have no additional comments.
+
+- Any other comments (free sharing):
+
+I have no additional comments.
+
