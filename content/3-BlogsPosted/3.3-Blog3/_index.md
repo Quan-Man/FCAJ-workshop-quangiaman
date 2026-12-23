@@ -56,6 +56,8 @@ Furthermore, Incremental Processing, Spatial Indexing, Selective Enrichment, and
 
 [Blog post published in AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2370543403710618/)
 
+![Post on Facebook](prove-blog.png)
+
 ### References
 
 * [Resolution No. 202/2025/QH15 on Provincial Administrative Reorganization](https://vanban.chinhphu.vn/default.aspx?classid=1&docid=213930&orggroupid=1&pageid=27160)

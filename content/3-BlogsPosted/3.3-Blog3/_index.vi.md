@@ -56,6 +56,8 @@ Ngoài ra, việc áp dụng Incremental Processing, Spatial Indexing, Selective
 
 [Bài viết được đăng tải trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2370543403710618/)
 
+![Bài viết trên Facebook](prove-blog.png)
+
 ### Tài liệu tham khảo
 
 * [Nghị quyết số 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh](https://vanban.chinhphu.vn/default.aspx?classid=1&docid=213930&orggroupid=1&pageid=27160)
