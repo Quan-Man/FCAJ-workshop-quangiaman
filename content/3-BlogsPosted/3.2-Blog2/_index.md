@@ -108,4 +108,6 @@ This architecture can be applied to IoT systems, application monitoring, user be
 
 https://www.facebook.com/groups/660548818043427/?multi_permalinks=2370537873711171
 
+![Post on Facebook](prove-blog.jpg)
+
 **Tags:** #AWS #ApacheFlink #AmazonKinesis #AmazonS3 #StreamingProcessing #RealTimeAnalytics #FCAJ #AWSStudyGroup

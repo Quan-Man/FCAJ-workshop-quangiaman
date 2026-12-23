@@ -115,4 +115,6 @@ Kiến trúc này có thể được áp dụng trong nhiều lĩnh vực như I
 
 https://www.facebook.com/groups/660548818043427/?multi_permalinks=2370537873711171
 
+![Bài viết trên Facebook](prove-blog.jpg)
+
 **Tags:** #AWS #ApacheFlink #AmazonKinesis #AmazonS3 #StreamingProcessing #RealTimeAnalytics #FCAJ #AWSStudyGroup
